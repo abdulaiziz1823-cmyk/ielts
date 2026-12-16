@@ -892,7 +892,8 @@ const IDAYS={
 };
 const IELTS=Array.from({length:30},(_,i)=>Object.assign({t:(i%2?'Writing':'Listening · Reading')},IDAYS[i+1]||{}));
 /* vocab: {words:[{w,ph,uz,d,ex}], x:[exercises in the same format as grammar DAYS]} — shown as the "Lug'at" tab */
-const iKinds=n=>(n%2?['l','r']:['w']).concat((IELTS[n-1]||{}).vocab?['v']:[]);
+/* vocabulary is shown on the So'zlar page (#iwords-n), not as a tab of the IELTS day */
+const iKinds=n=>n%2?['l','r']:['w'];
 const iKDone=(s,k)=>k==='v'?!!(s.v&&s.v.ex&&s.v.ex.length&&s.v.ex.every(Boolean)):!!(s[k]&&s[k].done);
 const vS=n=>{const s=ieltsS(n),x=IELTS[n-1].vocab.x.length;if(!s.v||s.v.ex.length!==x)s.v={ex:Array(x).fill(false),tried:Array(x).fill(false)};return s.v};
 const ieltsS=n=>{S.ielts=S.ielts||{};return S.ielts[n]||(S.ielts[n]={})};
@@ -1217,20 +1218,22 @@ function vDay(n){
  <div class="pager">${n>1?`<a class="btn" href="#day-${n-1}">← ${n-1}-kun</a>`:'<span></span>'}${n<DAYS.length?`<a class="btn dark" href="#day-${n+1}">${n+1}-kun →</a>`:''}</div>`;
 }
 function vWords(){
- return `<section class="hello"><div><h1>So‘zlar</h1><p>Essential English Words · Book 2 — har bir unit: so‘zlar, talaffuz, ma’no, tarjima va 3 ta mashq.</p></div></section>
- <div class="grid">${VOCAB.map(u=>{const has=u.words.length,st=S.units[u.n];
-  return `<a class="day unit ${has?'':'soon'} ${unitDone(u.n)?'done':''}" href="#unit-${u.n}">${unitDone(u.n)?`<span class="tick">${ICON.tick}</span>`:''}
-  <div class="num">${u.n}<small>unit</small></div><p>${has?has+' ta so‘z':'Tez orada'}</p>${segHTML(st,false)}</a>`}).join('')}</div>
- <p class="small">2–3-unitlarda namuna so‘zlar berilgan; kitobdagi ro‘yxat bilan almashtirish mumkin.</p>
+ return `<section class="hello"><div><h1>So‘zlar</h1><p>IELTS so‘zlari va Essential English Words · Book 2: so‘zlar, talaffuz, ma’no, tarjima va mashqlar.</p></div></section>
  ${IELTS.some(d=>d.vocab)?`<div class="sec"><h2>IELTS so‘zlari</h2><span>B1–C1 · IELTS uslubidagi mashqlar</span></div>
  <div class="grid">${IELTS.map((d,i)=>{if(!d.vocab)return '';const n=i+1,v=((S.ielts||{})[n]||{}).v,ok=iKDone((S.ielts||{})[n]||{},'v');
   return `<a class="day unit ${ok?'done':''}" href="#iwords-${n}">${ok?`<span class="tick">${ICON.tick}</span>`:''}
-  <div class="num">${n}<small>kun</small></div><p>${d.vocab.words.length} ta so‘z<br><small>${v?v.ex.filter(Boolean).length:0}/${d.vocab.x.length} mashq</small></p></a>`}).join('')}</div>`:''}`;
+  <div class="num">${n}<small>to‘plam</small></div><p>${d.vocab.words.length} ta so‘z<br><small>${v?v.ex.filter(Boolean).length:0}/${d.vocab.x.length} mashq</small></p></a>`}).join('')}</div>`:''}
+ <div class="sec"><h2>Essential English Words · Book 2</h2><span>Har bir unit: so‘zlar va 3 ta mashq</span></div>
+ <div class="grid">${VOCAB.map(u=>{const has=u.words.length,st=S.units[u.n];
+  return `<a class="day unit ${has?'':'soon'} ${unitDone(u.n)?'done':''}" href="#unit-${u.n}">${unitDone(u.n)?`<span class="tick">${ICON.tick}</span>`:''}
+  <div class="num">${u.n}<small>unit</small></div><p>${has?has+' ta so‘z':'Tez orada'}</p>${segHTML(st,false)}</a>`}).join('')}</div>
+ <p class="small">2–3-unitlarda namuna so‘zlar berilgan; kitobdagi ro‘yxat bilan almashtirish mumkin.</p>`;
 }
 function vIWords(n){
  const d=IELTS[n-1];if(!d||!d.vocab)return vWords();
- return `<a class="back" href="#words">← Barcha so‘zlar</a><div class="lhead"><div><div class="num">${n}<small>kun</small></div><h1>IELTS so‘zlari</h1></div>
- <div class="lprog"><a class="btn" href="#ielts-${n}">IELTS ${n}-kunga o‘tish →</a></div></div>${iVocabHTML(n,d.vocab)}`;
+ const nx=IELTS.findIndex((x,i)=>i>=n&&x.vocab)+1;
+ return `<a class="back" href="#words">← Barcha so‘zlar</a><div class="lhead"><div><div class="num">${n}<small>to‘plam</small></div><h1>IELTS so‘zlari</h1></div></div>${iVocabHTML(n,d.vocab)}
+ ${nx?`<div class="pager"><span></span><a class="btn dark" href="#iwords-${nx}">Keyingi to‘plam →</a></div>`:''}`;
 }
 function vUnit(n){
  const u=VOCAB[n-1];if(!u)return vWords();
