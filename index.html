@@ -416,7 +416,7 @@ const save=()=>{Store.save(S);sync()};
 const MEDIA={
   // Add links here without touching the lesson text, e.g.
   // 1:{video:'https://youtu.be/XXXX', pdf:'https://drive.google.com/...'},
-  1:{video:['videos/present-simple-0.mp4','videos/present-simple-1.mp4','videos/present-simple-2.mp4']}, // files in the videos folder (GitHub takes files under 25 MB)
+  1:{video:[0,1,2,3,4,5].map(i=>`videos/present-simple-${i}.mp4`)}, // 6 parts in the videos folder (small files upload easily to GitHub)
   // A lesson in several parts: a list. Points come after every part is watched.
   2:{video:['https://youtu.be/ZwtIfSgc4Tc','https://youtu.be/u0v8SIYc8gk']},
 };
