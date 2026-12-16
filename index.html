@@ -104,6 +104,23 @@ input{font:inherit;font-size:16px}
 .track h2{font-size:clamp(34px,5vw,46px);font-weight:900;margin-top:14px}
 .track p{color:var(--mute);margin:0 0 auto;max-width:34ch}
 .track .tag{align-self:flex-start;background:linear-gradient(135deg,#ff9a2e,var(--or2));color:#111;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
+.day.game{background:linear-gradient(135deg,#ff9124,#ff5500);color:#fff;justify-content:flex-end}.day.game p{color:#fff;opacity:.92}.gico{font-size:44px;line-height:1;margin-bottom:auto}
+.wunits{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.wunits .opt[aria-pressed="true"]{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}
+.wwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:40px}
+.wstage{position:relative;padding-left:34px}.wsvg{display:block;width:100%;max-width:560px;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.18))}
+.wsvg text{font-family:inherit;pointer-events:none}
+.warrow{position:absolute;left:0;top:50%;transform:translateY(-50%);width:0;height:0;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:34px solid var(--ink);z-index:2}
+.wside{display:flex;flex-direction:column;gap:12px}.wspin{min-height:60px;font-size:20px}
+.wtip{color:var(--mute);margin:8px 0 0}
+.wcards{display:grid;gap:12px}.wone{position:relative}.wone .spk{position:absolute;top:10px;right:10px}
+.wcard{display:block;width:100%;min-height:170px;border:0;padding:0;background:none;perspective:900px;text-align:center;color:var(--ink);font:inherit}
+.wf,.wb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 54px;border-radius:22px;background:var(--card);box-shadow:var(--sh);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s}
+.wcard{position:relative}.wb{transform:rotateY(180deg);background:var(--ink);color:var(--card)}
+.wcard.on .wf{transform:rotateY(180deg)}.wcard.on .wb{transform:rotateY(360deg)}
+.wf b{font-size:clamp(28px,4vw,40px);font-weight:900}.wf small{color:var(--or2);font-weight:700}.wf em{color:var(--mute);font-size:14px;font-style:normal}
+.wb b{font-size:clamp(20px,3vw,28px);color:var(--or)}.wb small{opacity:.85}.wb i{opacity:.75;font-size:14px}
+.wsuper{background:linear-gradient(90deg,#111,#ff7a00);color:#fff;font-weight:800;border-radius:16px;padding:12px 16px}
+@media (max-width:860px){.wwrap{grid-template-columns:1fr}.wstage{max-width:440px;margin:0 auto;width:100%}}
 .track.dark{background:#111;color:#fff;border:2px solid var(--or)}.track.dark p{color:#bbb}
 .track b{font-size:14px;color:var(--mute)}.track.dark b{color:#bbb}
 .tbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:18px}.track.dark .tbar{background:#2d2d32}
@@ -1079,8 +1096,60 @@ function vGrammar(){
  <p class="legend"><span><i style="background:var(--or)"></i>bajarildi</span><span><i style="background:var(--red)"></i>boshlangan, xato bor</span><span><i style="background:var(--line)"></i>hali boshlanmagan</span></p>
  <div class="grid">${DAYS.map((d,i)=>{const n=i+1,st=S.days[n],m=CONFIG.milestones.includes(n);
   return `<a class="day ${m?'mile':''} ${dayDone(n)?'done':''}" href="#day-${n}">${dayDone(n)?`<span class="tick">${ICON.tick}</span>`:''}
-  <div class="num">${n}<small>kun</small></div><p>${esc(d.t)}</p>${segHTML(st,true,d.x.length)}</a>`}).join('')}</div>`;
+  <div class="num">${n}<small>kun</small></div><p>${esc(d.t)}</p>${segHTML(st,true,d.x.length)}</a>`}).join('')}</div>
+ <div class="sec"><h2>O‘yinlar</h2><span>So‘zlarni o‘ynab takrorlang</span></div>
+ <div class="grid"><a class="day game" href="#game-wheel"><span class="gico">🎡</span><div class="num" style="font-size:30px">So‘z barabani</div>
+  <p>Barabanni aylantiring, tushgan so‘zning tarjimasini toping. Essential English Words so‘zlari.</p></a></div>`;
 }
+/* ---------- Game: word wheel (Essential English Words) ----------
+   Spin → one word stops at the arrow; tap the word to see its translation. */
+const WCOL=['#e8590c','#1c7ed6','#d6336c','#e67700','#2b8a3e','#ae3ec9','#3b5bdb','#0c8599','#f03e3e','#7048e8','#1971c2','#c92a2a','#d9480f','#c2255c','#1864ab','#7950f2'];
+const WH={unit:0,items:[],rot:0,busy:false,last:null};
+const wPool=u=>u?VOCAB[u-1].words:VOCAB.flatMap(x=>x.words);
+function wFill(){const p=shuffle(wPool(WH.unit)).slice(0,15);WH.items=[...p.map(w=>({w})),{super:true}];WH.items=shuffle(WH.items);WH.last=null}
+function wheelSVG(){
+ const n=WH.items.length,seg=360/n,r=100,rad=a=>a*Math.PI/180,pt=a=>`${(r*Math.cos(rad(a))).toFixed(2)},${(r*Math.sin(rad(a))).toFixed(2)}`;
+ return `<svg class="wsvg" viewBox="-112 -112 224 224" role="img" aria-label="So‘z barabani">
+ <circle r="110" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+ <g id="wG" style="transform:rotate(${WH.rot}deg)">${WH.items.map((it,i)=>{const a0=i*seg,a1=a0+seg,m=a0+seg/2,lab=it.super?'SUPER BARABAN':it.w.w;
+  const fs=it.super?6.4:Math.min(9,96/Math.max(lab.length,6));
+  return `<path d="M0,0 L${pt(a0)} A${r},${r} 0 0 1 ${pt(a1)} Z" fill="${it.super?'url(#wSup)':WCOL[i%WCOL.length]}" stroke="#fff" stroke-width="1.2"/>
+  <text transform="rotate(${m}) translate(${it.super?58:60},0)" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="800" fill="#fff">${esc(lab)}</text>`}).join('')}</g>
+ <defs><linearGradient id="wSup" x1="0" x2="1"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#ff7a00"/></linearGradient></defs>
+ <circle r="17" fill="#fff" stroke="var(--line)" stroke-width="3"/></svg>`;
+}
+function wResHTML(){
+ const it=WH.last;if(!it)return `<p class="wtip">Barabanni aylantiring — strelka ko‘rsatgan so‘z shu yerda chiqadi.</p>`;
+ const card=w=>`<button class="wcard" aria-label="${esc(w.w)}: tarjimasini ko‘rish"><span class="wf"><b>${esc(w.w)}</b><small>${esc(w.ph||'')}</small><em>Tarjimasini ko‘rish uchun bosing</em></span>
+  <span class="wb"><b>${esc(w.uz)}</b><small>${esc(w.d)}</small><i>“${esc(w.ex)}”</i></span></button>`;
+ if(it.super){const three=shuffle(wPool(WH.unit)).slice(0,3);return `<div class="wsuper">⭐ SUPER BARABAN! Sizga 3 ta so‘z tushdi</div><div class="wcards">${three.map(w=>`<div class="wone">${card(w)}${spkBtn(w.w)}</div>`).join('')}</div>`}
+ return `<div class="wcards one"><div class="wone">${card(it.w)}${spkBtn(it.w.w)}</div></div>`;
+}
+function vWheel(){
+ if(!WH.items.length)wFill();
+ const units=VOCAB.filter(u=>u.words.length);
+ return `<a class="back" href="#grammar">← Grammar</a><section class="hello" style="padding-top:4px"><div><h1>So‘z barabani</h1><p>Aylantiring, tushgan so‘zni bosing va tarjimasini ko‘ring. Avval o‘zingiz eslab ko‘ring!</p></div></section>
+ <div class="wunits" role="group" aria-label="Unitni tanlang"><button class="opt" data-wunit="0" aria-pressed="${!WH.unit}">Barcha unitlar</button>${units.map(u=>`<button class="opt" data-wunit="${u.n}" aria-pressed="${WH.unit===u.n}">Unit ${u.n}</button>`).join('')}</div>
+ <div class="wwrap"><div class="wstage"><span class="warrow" aria-hidden="true"></span><div id="wBox">${wheelSVG()}</div></div>
+ <div class="wside"><button class="btn or wspin" data-wspin>Aylantirish 🎡</button><button class="btn" data-wnew>Yangi so‘zlar</button>
+ <div id="wRes" aria-live="polite">${wResHTML()}</div></div></div>`;
+}
+function wSpin(){
+ if(WH.busy)return;WH.busy=true;WH.last=null;$('#wRes').innerHTML=wResHTML();
+ const n=WH.items.length,seg=360/n,i=Math.floor(Math.random()*n),j=(Math.random()-.5)*seg*.7;
+ const want=180-(i+.5)*seg+j, cur=WH.rot, add=((want-cur)%360+360)%360;
+ WH.rot=cur+360*5+add;const g=$('#wG'),slow=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ g.style.transition=`transform ${slow?.6:4.6}s cubic-bezier(.15,.7,.1,1)`;g.style.transform=`rotate(${WH.rot}deg)`;
+ setTimeout(()=>{WH.busy=false;WH.last=WH.items[i];const r=$('#wRes');if(r){r.innerHTML=wResHTML();r.querySelector('.wcard')?.focus({preventScroll:true})}},slow?650:4700);
+}
+document.addEventListener('click',e=>{
+ const t=e.target;
+ if(t.closest('[data-wspin]'))return wSpin();
+ if(WH.busy)return;
+ const u=t.closest('[data-wunit]');if(u){WH.unit=+u.dataset.wunit;wFill();WH.rot=0;$('#app').innerHTML=vWheel();return}
+ if(t.closest('[data-wnew]')){wFill();$('#wBox').innerHTML=wheelSVG();$('#wRes').innerHTML=wResHTML();return}
+ const c=t.closest('.wcard');if(c)c.classList.toggle('on');
+});
 /* ---------- IELTS day: video + online tests, checked at once ---------- */
 const iTitle={l:'Listening',r:'Reading',w:'Writing',v:'Lug‘at'};
 function iVocabHTML(n,t){
@@ -1274,6 +1343,7 @@ const ROUTES=[
  [/^(home)?$/,()=>vHome(),'home'],
  [/^grammar$/,()=>vGrammar(),'home'],
  [/^day-(\d+)$/,m=>vDay(+m[1]),'home'],
+ [/^game-wheel$/,()=>vWheel(),'home'],
  [/^ielts$/,()=>vIelts(),'home'],
  [/^ielts-(\d+)$/,m=>vIDay(+m[1]),'home'],
  [/^words$/,()=>vWords(),'words'],
