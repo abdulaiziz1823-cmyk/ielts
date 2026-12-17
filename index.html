@@ -869,19 +869,27 @@ W('temple','/ˈtempl/','a building used for religion and praying','ibodatxona',"
 W('upper','/ˈʌpə/','higher in position or place','yuqori, ustki',"My room is on the upper floor of the house.",['northern','southern']),
 W('weed','/wiːd/','a wild plant that grows where you do not want it','begona o‘t',"Grandpa pulls every weed out of his garden."),
 W('wing','/wɪŋ/','the part of a bird or insect that it uses to fly','qanot',"The bird hurt its wing and could not fly.")];
-VOCAB[2].words=[
-W('answer','/ˈɑːnsə/','what you say or write back to a question','javob',"I know the answer to this question."),
-W('believe','/bɪˈliːv/','to think that something is true','ishonmoq',"I don't believe his story."),
-W('careful','/ˈkeəfl/','paying attention so you do not get hurt or make mistakes','ehtiyotkor',"Be careful! The floor is wet."),
-W('decide','/dɪˈsaɪd/','to make a choice','qaror qilmoq',"We need to decide where to go."),
-W('explain','/ɪkˈspleɪn/','to make something easy to understand','tushuntirmoq',"Can you explain this word?"),
-W('healthy','/ˈhelθi/','strong and well; good for your body','sog‘lom',"Fruit is good for a healthy body."),
-W('invite','/ɪnˈvaɪt/','to ask someone to come to an event','mehmonga chaqirmoq',"I want to invite you to my party."),
-W('journey','/ˈdʒɜːni/','a trip from one place to another','safar',"The journey to Tashkent takes four hours."),
-W('kind','/kaɪnd/','nice and helpful to other people','mehribon',"Our teacher is very kind."),
-W('lucky','/ˈlʌki/','having good things happen by chance','omadli',"You won! You are so lucky."),
-W('neighbour','/ˈneɪbə/','a person who lives near you','qo‘shni',"Our neighbour has a big dog."),
-W('visit','/ˈvɪzɪt/','to go and see a person or place','tashrif buyurmoq',"We visit our grandparents every Sunday.")];
+VOCAB[2].words=[ /* Unit 3 of the book (pages 20–21) */
+W('arrow','/ˈærəʊ/','a thin straight stick with a sharp point that you shoot from a bow','o‘q, yoy',"He shot an arrow at the target.",['bow','weapon','log']),
+W('battle','/ˈbætl/','a fight between two armies','urush, jang',"Many soldiers were hurt in the battle.",['enemy','military','weapon']),
+W('bow','/bəʊ/','a curved piece of wood with a string, used to shoot arrows','kamon',"The hunter picked up his bow and aimed.",['arrow','weapon','log']),
+W('brave','/breɪv/','not afraid of danger or pain','qo‘rqmas, jasur',"The brave boy jumped into the river to help his friend.",['steady']),
+W('chief','/tʃiːf/','the leader of a group of people','boshliq, sardor',"The chief of the village spoke to everyone.",['enemy']),
+W('disadvantage','/ˌdɪsədˈvɑːntɪdʒ/','something that makes it harder for you to win or succeed','kamchilik, salbiy jihat',"Being short is a disadvantage in basketball."),
+W('enemy','/ˈenəmi/','a person or country that fights against you','dushman, g‘anim',"The soldiers watched the enemy from the hill.",['battle','military','chief']),
+W('entrance','/ˈentrəns/','a door or gate where you go into a place','kirish yo‘li',"Meet me at the main entrance of the school."),
+W('hardly','/ˈhɑːdli/','almost not','arang, zo‘rg‘a',"I was so tired that I could hardly walk.",['unless']),
+W('intend','/ɪnˈtend/','to plan to do something','niyat qilmoq',"I intend to visit London next summer.",['secure','trust','obey']),
+W('laughter','/ˈlɑːftə/','the sound of people laughing','kulgi, shodlik',"We heard laughter from the next room."),
+W('log','/lɒɡ/','a thick piece of wood cut from a tree','g‘o‘la',"Dad put another log on the fire.",['arrow','bow']),
+W('military','/ˈmɪlətri/','the army and other armed forces of a country','armiya, harbiy qo‘shin',"My brother joined the military after school.",['battle','enemy','weapon']),
+W('obey','/əˈbeɪ/','to do what a rule or a person tells you to do','bo‘ysunmoq, itoat etmoq',"Students must obey the school rules.",['trust','intend','secure']),
+W('secure','/sɪˈkjʊə/','to get something after a lot of hard work','qo‘lga kiritmoq, erishmoq',"She worked hard to secure a place at university.",['intend','obey','trust']),
+W('steady','/ˈstedi/','calm and under control; not shaking','barqaror, muttasil',"Keep your hands steady when you take a photo.",['brave']),
+W('trust','/trʌst/','to believe that someone is honest and good','ishonmoq',"I trust my best friend with my secrets.",['obey','intend','secure']),
+W('twist','/twɪst/','to turn or wrap something around itself or around another thing','buramoq, aylantirib o‘ramoq',"She likes to twist her hair around her finger."),
+W('unless','/ənˈles/','if not; except when','-magan taqdirda, agar … bo‘lmasa',"You will miss the bus unless you hurry.",['hardly']),
+W('weapon','/ˈwepən/','an object used to hurt people, like a gun or a sword','qurol-yarog‘',"The police found a weapon in the car.",['arrow','bow','military','battle'])];
 
 /* ---------- 5. CONTENT: LEADERBOARD sample students ----------
    Replace with real data from your backend: [{n:name, p:points, c:exercisesDone}] */
@@ -1167,7 +1175,11 @@ function vIelts(){
  <div class="grid">${IELTS.map((d,i)=>{const n=i+1,s=(S.ielts||{})[n]||{},ks=iKinds(n),ready=ks.some(k=>iTest(n,k))||iParts(n).length,done=iDayDone(n);
   const segs=ks.map(k=>`<span class="seg ${iKDone(s,k)?'on':''}"></span>`).join('');
   return `<a class="day ${CONFIG.milestones.includes(n)?'mile':''} ${done?'done':''} ${ready?'':'soon'}" href="#ielts-${n}">${done?`<span class="tick">${ICON.tick}</span>`:''}
-  <div class="num">${n}<small>kun</small></div><p>${esc(d.t)}${ready?'':'<br><small>Tez orada</small>'}</p><div class="segs">${segs}</div></a>`}).join('')}</div>`;
+  <div class="num">${n}<small>kun</small></div><p>${esc(d.t)}${ready?'':'<br><small>Tez orada</small>'}</p><div class="segs">${segs}</div></a>`}).join('')}</div>
+ ${IELTS.some(d=>d.vocab)?`<div class="sec"><h2>IELTS so‘zlari</h2><span>B1–C1 · IELTS uslubidagi mashqlar</span></div>
+ <div class="grid">${IELTS.map((d,i)=>{if(!d.vocab)return '';const n=i+1,v=((S.ielts||{})[n]||{}).v,ok=iKDone((S.ielts||{})[n]||{},'v');
+  return `<a class="day unit ${ok?'done':''}" href="#iwords-${n}">${ok?`<span class="tick">${ICON.tick}</span>`:''}
+  <div class="num">${n}<small>to‘plam</small></div><p>${d.vocab.words.length} ta so‘z<br><small>${v?v.ex.filter(Boolean).length:0}/${d.vocab.x.length} mashq</small></p></a>`}).join('')}</div>`:''}`;
 }
 function vGrammar(){
  const done=DAYS.filter((_,i)=>dayDone(i+1)).length, nd=nextDay();
@@ -1368,21 +1380,16 @@ function vDay(n){
  <div class="pager">${n>1?`<a class="btn" href="#day-${n-1}">← ${n-1}-kun</a>`:'<span></span>'}${n<DAYS.length?`<a class="btn dark" href="#day-${n+1}">${n+1}-kun →</a>`:''}</div>`;
 }
 function vWords(){
- return `<section class="hello"><div><h1>So‘zlar</h1><p>IELTS so‘zlari va Essential English Words · Book 2: so‘zlar, talaffuz, ma’no, tarjima va mashqlar.</p></div></section>
- ${IELTS.some(d=>d.vocab)?`<div class="sec"><h2>IELTS so‘zlari</h2><span>B1–C1 · IELTS uslubidagi mashqlar</span></div>
- <div class="grid">${IELTS.map((d,i)=>{if(!d.vocab)return '';const n=i+1,v=((S.ielts||{})[n]||{}).v,ok=iKDone((S.ielts||{})[n]||{},'v');
-  return `<a class="day unit ${ok?'done':''}" href="#iwords-${n}">${ok?`<span class="tick">${ICON.tick}</span>`:''}
-  <div class="num">${n}<small>to‘plam</small></div><p>${d.vocab.words.length} ta so‘z<br><small>${v?v.ex.filter(Boolean).length:0}/${d.vocab.x.length} mashq</small></p></a>`}).join('')}</div>`:''}
+ return `<section class="hello"><div><h1>So‘zlar</h1><p>Essential English Words · Book 2: so‘zlar, talaffuz, ma’no, tarjima va mashqlar.</p></div></section>
  <div class="sec"><h2>Essential English Words · Book 2</h2><span>Har bir unit: so‘zlar va 3 ta mashq</span></div>
  <div class="grid">${VOCAB.map(u=>{const has=u.words.length,st=S.units[u.n];
   return `<a class="day unit ${has?'':'soon'} ${unitDone(u.n)?'done':''}" href="#unit-${u.n}">${unitDone(u.n)?`<span class="tick">${ICON.tick}</span>`:''}
-  <div class="num">${u.n}<small>unit</small></div><p>${has?has+' ta so‘z':'Tez orada'}</p>${segHTML(st,false)}</a>`}).join('')}</div>
- <p class="small">2–3-unitlarda namuna so‘zlar berilgan; kitobdagi ro‘yxat bilan almashtirish mumkin.</p>`;
+  <div class="num">${u.n}<small>unit</small></div><p>${has?has+' ta so‘z':'Tez orada'}</p>${segHTML(st,false)}</a>`}).join('')}</div>`;
 }
 function vIWords(n){
- const d=IELTS[n-1];if(!d||!d.vocab)return vWords();
+ const d=IELTS[n-1];if(!d||!d.vocab)return vIelts();
  const nx=IELTS.findIndex((x,i)=>i>=n&&x.vocab)+1;
- return `<a class="back" href="#words">← Barcha so‘zlar</a><div class="lhead"><div><div class="num">${n}<small>to‘plam</small></div><h1>IELTS so‘zlari</h1></div></div>${iVocabHTML(n,d.vocab)}
+ return `<a class="back" href="#ielts">← IELTS</a><div class="lhead"><div><div class="num">${n}<small>to‘plam</small></div><h1>IELTS so‘zlari</h1></div></div>${iVocabHTML(n,d.vocab)}
  ${nx?`<div class="pager"><span></span><a class="btn dark" href="#iwords-${nx}">Keyingi to‘plam →</a></div>`:''}`;
 }
 function vUnit(n){
@@ -1398,7 +1405,6 @@ function vUnit(n){
   {k:'spell',items:sp.map(w=>[w.w,w.uz,w.d])}];
  const st=i=>({done:()=>unitS(n).ex[i],pass:()=>{unitS(n).ex[i]=true},fail:()=>{unitS(n).tried[i]=true}});
  return head+`${cardsHTML(ws)}
- ${n===3?'<p class="small" style="margin-top:-14px">Namuna so‘zlar — kitobingizdagi unit ro‘yxati bilan almashtiring.</p>':''}
  <div class="sec"><h2>Mashqlar</h2><span>Hamma javob to‘g‘ri bo‘lgandagina ball beriladi</span></div>
  ${defs.map((d,i)=>exHTML(`u${n}-${i}`,d,i,st(i))).join('')}
  <div class="pager">${n>1?`<a class="btn" href="#unit-${n-1}">← ${n-1}-unit</a>`:'<span></span>'}${n<VOCAB.length?`<a class="btn dark" href="#unit-${n+1}">${n+1}-unit →</a>`:''}</div>`;
@@ -1429,7 +1435,7 @@ const ROUTES=[
  [/^ielts-(\d+)$/,m=>vIDay(+m[1]),'home'],
  [/^words$/,()=>vWords(),'words'],
  [/^unit-(\d+)$/,m=>vUnit(+m[1]),'words'],
- [/^iwords-(\d+)$/,m=>vIWords(+m[1]),'words'],
+ [/^iwords-(\d+)$/,m=>vIWords(+m[1]),'ielts'],
  [/^rating$/,()=>vRating(),'rating']
 ];
 let curPath=null;
