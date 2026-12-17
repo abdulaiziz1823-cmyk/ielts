@@ -978,7 +978,7 @@ const IV1=[
 const IDAYS={
   // 1:{t:'Listening 1 · Reading 1', video:'https://youtu.be/…', listening:{…}, reading:{…}},
   // 2:{t:'Writing Task 1', video:'https://youtu.be/…', writing:{…}},
-  1:{listening:{title:'Section 1 · Music Alive Agency',audio:'audio/listening-1.mp3',player:'Part 1 audio',key:true,groups:[
+  1:{video:'https://drive.google.com/file/d/1h8fEcIjdWQ5ImlbcxNGpQVV3vX6ixe9K/view',listening:{title:'Section 1 · Music Alive Agency',audio:'audio/listening-1.mp3',player:'Part 1 audio',key:true,groups:[
    {h:'Questions 1–10',i:'Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.',kind:'gap',notes:{title:'Music Alive Agency',ex:['Contact person','Jim Granley']},q:[
     ['Members’ details are on a ___','database'],
     ['Type of music represented: modern music (___ and jazz)','rock'],
@@ -1345,7 +1345,7 @@ function vIDay(n){
  const s=ieltsS(n), ks=iKinds(n), ps=iParts(n);
  const tab=(id,ic,label)=>`<button class="dtab" role="tab" data-tab="${id}" aria-selected="${dayTab===id}">${ic}<span>${label}</span></button>`;
  const pane=(id,html)=>`<div class="pane" data-pane="${id}" ${dayTab===id?'':'hidden'}>${html}</div>`;
- const live=ps.length?`${videosHTML(ps,n,s)}<p class="ptxt" id="vidP" style="font-weight:600;color:var(--ink);margin-top:12px">${vidTxt(s,ps.length)}</p>`:`<div class="vid"><span class="play">${ICON.play}</span><em>${n}-kun video darsi tez orada qo‘shiladi</em></div>`;
+ const live=ps.length?`${videosHTML(ps,n,s)}${ps.every(u=>/drive\.google\.com/.test(u))?'':`<p class="ptxt" id="vidP" style="font-weight:600;color:var(--ink);margin-top:12px">${vidTxt(s,ps.length)}</p>`}`:`<div class="vid"><span class="play">${ICON.play}</span><em>${n}-kun video darsi tez orada qo‘shiladi</em></div>`;
  return `<div class="dbar"><a href="#ielts" aria-label="Orqaga">‹</a><h1>IELTS ${n}-kun <span>· ${esc(d.t)}</span></h1></div>
  <div class="dtabs" style="grid-template-columns:repeat(${ks.length+1},minmax(0,1fr))" role="tablist">${tab('live',ICON.cam,'Jonli dars')}${ks.map(k=>tab(k,{w:ICON.pen,l:ICON.spk,r:ICON.doc,v:ICON.book}[k],iTitle[k])).join('')}</div>
  ${pane('live',live)}${ks.map(k=>pane(k,iTestHTML(n,k))).join('')}
@@ -1368,6 +1368,9 @@ function videoHTML(url,n,i=0,cnt=1){
  if(!url)return `<div class="vid"><span class="play">${ICON.play}</span><em>${n}-kun video darsi tez orada qo‘shiladi</em></div>`;
  /* Your own video file in the site folder, e.g. videos/day-1.mp4 */
  if(/\.(mp4|webm)(\?|$)/i.test(url))return `<div class="vid"><video data-part="${i}" src="${esc(url)}" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video></div>`;
+ /* A Google Drive video (shared as Anyone with the link) plays inside the page. */
+ const gd=url.match(/drive\.google\.com\/file\/d\/([\w-]{20,})/);
+ if(gd)return `<div class="vid"><iframe src="https://drive.google.com/file/d/${gd[1]}/preview" title="${n}-kun video" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>`;
  const yt=url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
  if(CONFIG.embedVideos&&yt){setTimeout(ytHook,0);return `<div class="vid"><iframe class="ytP" data-part="${i}" src="https://www.youtube.com/embed/${yt[1]}?enablejsapi=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" title="${n}-kun video${cnt>1?' '+(i+1)+'-qism':''}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`}
  return `<a class="vid" href="${esc(url)}" target="_blank" rel="noopener"><span class="play">${ICON.play}</span><em>Videoni ochish ↗</em></a>`;
