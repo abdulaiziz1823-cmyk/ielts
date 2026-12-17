@@ -436,6 +436,7 @@ const MEDIA={
   1:{video:[0,1,2,3,4,5].map(i=>`videos/present-simple-${i}.mp4`)}, // 6 parts in the videos folder (small files upload easily to GitHub)
   // A lesson in several parts: a list. Points come after every part is watched.
   2:{video:['https://youtu.be/ZwtIfSgc4Tc','https://youtu.be/u0v8SIYc8gk']},
+  3:{video:[0,1,2,3,4,5,6].map(i=>`videos/present-continuous-${i}.mp4`)}, // 7 parts in the videos folder
 };
 const BE=['am','is','are'];
 /* Lessons not shown now. To use one again, move it into DAYS. */
@@ -599,10 +600,90 @@ x:[
  ["There aren't 2 banks in the city.","Shaharda 2 ta bank yo‘q.","Inkor, ko‘plik → There aren’t."]]}
 ]},
 
-{t:"Have got / has got",f:"I / You / We / They have got · He / She / It has got · haven't got / hasn't got · Have you got…?",p:"Use have got to talk about things we own, our family and how people look.",e:["I have got two brothers.","She has got long hair.","We haven't got a car.","Have you got a pen?"],tip:"Short forms: I've got, she's got, he hasn't got.",
-x:[{k:'tiles',items:[["I have got a new phone.","Mening yangi telefonim bor."],["She has got blue eyes.","Uning ko‘zlari ko‘k."],["Have you got a pet?","Sizda uy hayvoni bormi?"]]},
-{k:'blank',o:['have','has',"haven't","hasn't"],items:[["My brother ___ got a bike.","has"],["We ___ got a big garden.","have"],["Sorry, I ___ got any money.","haven't"],["Kamila ___ got a car. She walks to work.","hasn't"]]},
-{k:'fix',items:[["She have got a cat.","have","has"],["They has got three children.","has","have"],["Has you got a pencil?","Has","Have"]]}]},
+{t:"Present continuous",rev:'pc3',
+f:"S + am / is / are + V-ing\n(–) am not / isn’t / aren’t + V-ing\n(?) Am / Is / Are + ega + V-ing?",
+s:[
+ {h:"1. Formula — hozirgi davomiy zamon",p:"I → am + V-ing. We, you, they → are + V-ing. He, she, it → is + V-ing. am / is / are ni tashlab ketmang!",e:[["I am reading.","O‘qiyapman. (I reading — xato)"],["She is writing.","U (ayol) yozyapti."],["They are playing.","Ular o‘ynayapti."]]},
+ {h:"2. -ing qanday qo‘shiladi?",p:"a) Oddiy holat: + ing → play → playing, read → reading, speak → speaking.\nb) Oxiridagi -e tushib qoladi: write → writing, smile → smiling, make → making.\nc) Qisqa so‘z (undosh + unli + undosh): oxirgi harf ikkilanadi → sit → sitting, run → running, swim → swimming."},
+ {h:"3. Ayni damda bo‘layotgan ish",p:"Hozir, gapirib turgan paytimizda bo‘layotgan ish-harakat. Belgi so‘zlar: now, right now, at the moment, at present.",e:[["We are watching a movie now.","Biz hozir kino ko‘ryapmiz."],["My mum is cooking dinner at the moment.","Onam ayni paytda kechki ovqat pishiryapti."],["I am drinking tea right now.","Men hozir choy ichyapman."]]},
+ {h:"4. Shu kunlarda bo‘layotgan ish",p:"Aynan hozir emas, lekin shu hafta, shu oy yoki shu yil davom etayotgan ish. Belgi so‘zlar: this week, this month, this year.",e:[["I am reading many books this week.","Shu hafta ko‘p kitob o‘qiyapman. (hozir qo‘limda kitob yo‘q, lekin shu hafta o‘qiyapman)"],["Sarah is learning Arabic this year.","Sara shu yil arab tilini o‘rganyapti."]]},
+ {h:"5. Rasmni tasvirlash",p:"Rasmda nima bo‘layotganini aytganda ham Present continuous ishlatamiz: In the picture, ___ is / are + V-ing.",e:[["In the picture, a hero is saving the world.","Rasmda qahramon dunyoni qutqaryapti."],["In the picture, the boys are playing football.","Rasmda bolalar futbol o‘ynayapti."]]},
+ {h:"6. Inkor gap (–)",p:"am / is / are dan keyin not qo‘yiladi. is not = isn’t, are not = aren’t. am not qisqarmaydi.",e:[["I am not talking on the phone.","Men telefonda gaplashmayapman."],["It isn’t raining today.","Bugun yomg‘ir yog‘mayapti."],["Many students aren’t doing their homework this week.","Ko‘p o‘quvchilar shu hafta uy vazifasini qilmayapti."]]},
+ {h:"7. So‘roq gap va qisqa javob (?)",p:"Am / Is / Are gap boshiga o‘tadi. Javobda ham shu so‘z takrorlanadi.",e:[["Are you going to the wedding now? — Yes, I am. / No, I am not.","Hozir to‘yga ketyapsizmi?"],["Is he buying a car this month? — Yes, he is. / No, he isn’t.","U shu oy mashina sotib olyaptimi?"],["Are they waiting for the bus? — Yes, they are. / No, they aren’t.","Ular avtobus kutyaptimi?"]]},
+ {h:"8. Holat fe’llari -ing olmaydi",p:"like, love, hate, want, need, know, see kabi fe’llar ish-harakat emas, holatni bildiradi. Ular -ing olmaydi, hatto now bo‘lsa ham.\nhave ikki xil: “egalik” ma’nosida -ing yo‘q (I have a car), “ovqatlanmoq” ma’nosida -ing bo‘ladi (I am having lunch).",e:[["I like pizza. (I am liking pizza — xato)","Men pitsani yoqtiraman."],["I want water. (I am wanting water — xato)","Men suv xohlayman."],["I am having lunch.","Men tushlik qilyapman."]]}
+],
+tip:"Eslab qoling: Present continuous = am / is / are + V-ing. Ikkalasi ham kerak! “I reading” yoki “I am read” — xato.",
+x:[
+{k:'blank',t:'am, is yoki are?',r:"I → am. He / she / it (bitta odam yoki narsa) → is. We / you / they (ko‘plik) → are.",o:["am","is","are"],items:[
+ ["I ___ speaking English now.","am",null,"I → am."],
+ ["He ___ sleeping on the sofa.","is",null,"He → is."],
+ ["We ___ watching a movie now.","are",null,"We → are."],
+ ["My cat ___ chasing the mouse.","is",null,"My cat = it → is."],
+ ["My friends and I ___ playing football.","are",null,"My friends and I = we → are."],
+ ["She ___ painting a picture at present.","is",null,"She → is."],
+ ["They ___ going to the park.","are",null,"They → are."]]},
+{k:'blank',t:'-ing shaklini yozing',r:"Oddiy holat: + ing. Oxiri -e bo‘lsa, e tushadi. Qisqa so‘z (undosh + unli + undosh) bo‘lsa, oxirgi harf ikkilanadi.",items:[
+ ["play → ___","playing",null,"Oddiy holat: + ing."],
+ ["write → ___","writing",null,"Oxiridagi -e tushib qoladi."],
+ ["sit → ___","sitting",null,"s-i-t: oxirgi harf ikkilanadi → sitting."],
+ ["make → ___","making",null,"Oxiridagi -e tushib qoladi."],
+ ["run → ___","running",null,"r-u-n: oxirgi harf ikkilanadi → running."],
+ ["read → ___","reading",null,"Oddiy holat: + ing."],
+ ["swim → ___","swimming",null,"s-w-i-m: oxirgi harf ikkilanadi → swimming."],
+ ["smile → ___","smiling",null,"Oxiridagi -e tushib qoladi."]]},
+{k:'blank',t:'Rasmda nima bo‘lyapti?',n:'What is he / she doing?',r:"Ega + am / is / are + fe’l-ing. Fe’l qavs ichida berilgan.",items:[
+ ["🏊 He ___ (swim).","is swimming",null,"He → is + swimming (m ikkilanadi)."],
+ ["👩‍🍳 She ___ (cook).","is cooking",null,"She → is + cooking."],
+ ["🚴 He ___ (ride) a bike.","is riding",null,"ride: -e tushadi → riding."],
+ ["🎤 She ___ (sing).","is singing",null,"She → is + singing."],
+ ["🚀 The astronaut ___ (fly) to the Moon.","is flying",null,"The astronaut = he / she → is flying."],
+ ["⚽ The boys ___ (play) football.","are playing",null,"The boys — ko‘plik → are playing."]]},
+{k:'tiles',t:'Gap tuzing',r:"Ega + am / is / are + V-ing + qolgan so‘zlar + vaqt (now, at the moment, this week).",items:[
+ ["I am drinking tea right now.","Men hozir choy ichyapman.","right now — ayni damda."],
+ ["My mum is cooking dinner at the moment.","Onam ayni paytda kechki ovqat pishiryapti.","My mum = she → is."],
+ ["My dad is working this month.","Dadam shu oy ishlayapti.","this month — shu kunlarda davom etayotgan ish."],
+ ["We are preparing for exams this month.","Biz shu oy imtihonlarga tayyorlanyapmiz.","We → are."],
+ ["In the picture, a girl is reading a book.","Rasmda qiz kitob o‘qiyapti.","Rasmni tasvirlash: is + V-ing."]]},
+{k:'blank',t:'Inkor gap',r:"am not · is not = isn’t · are not = aren’t. Keyin V-ing.",o:["am not","isn't","aren't"],items:[
+ ["I ___ talking on the phone.","am not",null,"I → am not (qisqarmaydi)."],
+ ["She ___ writing.","isn't",null,"She → isn’t."],
+ ["My dad ___ working this month.","isn't",null,"My dad = he → isn’t."],
+ ["Many students ___ doing their homework this week.","aren't",null,"Many students — ko‘plik → aren’t."],
+ ["My mum ___ watching TV.","isn't",null,"My mum = she → isn’t."],
+ ["It ___ raining today.","isn't",null,"It → isn’t."]]},
+{k:'blank',t:'So‘roq va qisqa javob',r:"Am I…? Are you / we / they…? Is he / she / it…? Javobda ham shu so‘z: Yes, I am. / No, he isn’t.",items:[
+ ["___ you going to the wedding now?","Are",["Am","Is","Are"],"you → Are."],
+ ["___ he buying a car this month?","Is",["Am","Is","Are"],"he → Is."],
+ ["___ they waiting for the bus?","Are",["Am","Is","Are"],"they → Are."],
+ ["Are you listening? — Yes, I ___.","am",["am","is","are"],"I → am."],
+ ["Is he sleeping? — No, he ___.","isn't",["isn't","aren't"],"he → isn’t."],
+ ["Are they waiting for the bus? — No, they ___.","aren't",["isn't","aren't"],"they → aren’t."]]},
+{k:'blank',t:'Present continuous mi yoki holat fe’li?',r:"like, love, hate, want, need, know, see → -ing olmaydi. Boshqa ish-harakat fe’llari → am / is / are + V-ing.",items:[
+ ["I ___ pizza.","like",["like","am liking"],"like — holat fe’li, -ing olmaydi."],
+ ["I ___ water now.","want",["want","am wanting"],"want — holat fe’li, now bo‘lsa ham -ing yo‘q."],
+ ["She ___ a book now.","is reading",["reads","is reading"],"read — ish-harakat, hozir bo‘lyapti → is reading."],
+ ["I ___ a car.","have",["have","am having"],"have = egalik → -ing yo‘q."],
+ ["We ___ lunch at the moment.","are having",["have","are having"],"have lunch = ovqatlanmoq → -ing bo‘ladi."],
+ ["He ___ the answer.","knows",["knows","is knowing"],"know — holat fe’li, -ing olmaydi."]]},
+{k:'fix',r:"Har bir gapda bitta xato bor. am / is / are bormi? -ing to‘g‘ri yozilganmi? Fe’l holat fe’li emasmi?",items:[
+ ["I reading a book now.","reading","am reading","am / is / are tashlab ketilgan: I am reading."],
+ ["She is writeing a letter.","writeing","writing","write: -e tushib qoladi → writing."],
+ ["They is playing football.","is","are","They → are."],
+ ["He is siting on the chair.","siting","sitting","sit: oxirgi harf ikkilanadi → sitting."],
+ ["My mum are cooking dinner.","are","is","My mum = she → is."]]},
+{k:'dialog',scene:"Telefonda suhbat — A phone call",r:"Savoldagi Am / Is / Are ga qarang. Holat fe’llari -ing olmasligini unutmang.",lines:[
+ ["A","Hi! What are you doing now?"],["B",["I am watching TV.","I watching TV."],"am tashlab ketilmaydi."],
+ ["A","Is your brother at home?"],["B",["Yes, he is. He is sleeping.","Yes, he are. He is sleeping."],"he → is."],
+ ["A","Are your parents working this week?"],["B",["No, they aren't.","No, they isn't."],"they → aren’t."],
+ ["A","Do you want pizza?"],["B",["Yes, I want pizza!","Yes, I am wanting pizza!"],"want — holat fe’li, -ing yo‘q."],
+ ["A","What is your sister doing?"],["B",["She is swimming in the pool.","She is swiming in the pool."],"swim → swimming (m ikkilanadi)."]]},
+{k:'tiles',t:'Tarjima qiling: aralash takror',r:"Avval gap turini aniqlang: darak (+), inkor (–) yoki so‘roq (?).",items:[
+ ["It isn't raining today.","Bugun yomg‘ir yog‘mayapti.","Inkor: It + isn’t + V-ing."],
+ ["Are they waiting for the bus?","Ular avtobus kutyaptimi?","So‘roq: Are + they + V-ing."],
+ ["My brother is looking for a new job this week.","Akam shu hafta yangi ish qidiryapti.","this week — shu kunlarda."],
+ ["I am not sleeping, I am studying.","Men uxlamayapman, o‘qiyapman.","am not + V-ing, keyin am + V-ing."],
+ ["Is she cooking dinner now?","U (ayol) hozir kechki ovqat pishiryaptimi?","So‘roq: Is + she + V-ing."]]}
+]},
 
 {t:"Plurals & this / these",f:"book → books · box → boxes · baby → babies · man → men · child → children · this/that + one · these/those + many",p:"Most nouns add -s in the plural. this / these = near you; that / those = far from you.",e:["These apples are fresh.","That is my school.","Those children are happy.","This box is heavy."],tip:"Irregular plurals: man → men, woman → women, child → children, foot → feet, tooth → teeth.",
 x:[{k:'tiles',items:[["These books are new.","Bu kitoblar yangi."],["That man is my uncle.","Anavi odam mening amakim."],["Those children are happy.","Anavi bolalar xursand."]]},
@@ -639,10 +720,10 @@ x:[{k:'tiles',items:[["There are four people in my family.","Oilamda to‘rt kis
 {k:'blank',items:[["My sister ___ got green eyes.","has",['has','have','is']],["There ___ two parks in our town.","are",['is','are','has']],["He ___ English very well.","speaks",['speak','speaks','is']],["___ you a student?","are",['are','do','have']]]},
 {k:'dialog',scene:"Yangi do‘st — A new friend",lines:[["A","Where are you from?"],["B",["I'm from Namangan.","I from Namangan."]],["A","Have you got any brothers or sisters?"],["B",["Yes, I have got one sister.","Yes, I has got one sister."]],["A","What can you do well?"],["B",["I can cook very well.","I can cooking very well."]]]}]},
 
-{t:"Present continuous",f:"am / is / are + verb-ing · now · at the moment · right now",p:"Use the present continuous for actions happening now.",e:["I am reading a book now.","She is cooking dinner.","They are playing football.","Are you listening?"],tip:"Spelling: run → running, sit → sitting, write → writing.",
-x:[{k:'tiles',items:[["She is talking on the phone.","U telefonda gaplashyapti."],["We are watching a film.","Biz film tomosha qilyapmiz."],["Are you listening to me?","Meni tinglayapsizmi?"]]},
-{k:'blank',items:[["Shh! The baby ___ (sleep).","is sleeping"],["I ___ (write) an email right now.","am writing"],["They ___ (run) in the park at the moment.","are running"],["Look! It ___ (snow)!","is snowing"]]},
-{k:'fix',items:[["She is cook dinner now.","cook","cooking"],["They is playing outside.","is","are"],["I am siting on the sofa.","siting","sitting"]]}]},
+{t:"Have got / has got",f:"I / You / We / They have got · He / She / It has got · haven't got / hasn't got · Have you got…?",p:"Use have got to talk about things we own, our family and how people look.",e:["I have got two brothers.","She has got long hair.","We haven't got a car.","Have you got a pen?"],tip:"Short forms: I've got, she's got, he hasn't got.",
+x:[{k:'tiles',items:[["I have got a new phone.","Mening yangi telefonim bor."],["She has got blue eyes.","Uning ko‘zlari ko‘k."],["Have you got a pet?","Sizda uy hayvoni bormi?"]]},
+{k:'blank',o:['have','has',"haven't","hasn't"],items:[["My brother ___ got a bike.","has"],["We ___ got a big garden.","have"],["Sorry, I ___ got any money.","haven't"],["Kamila ___ got a car. She walks to work.","hasn't"]]},
+{k:'fix',items:[["She have got a cat.","have","has"],["They has got three children.","has","have"],["Has you got a pencil?","Has","Have"]]}]},
 
 {t:"Simple vs continuous",f:"Habits → present simple (every day, usually) · Now → present continuous (now, look!)",p:"Compare what someone usually does with what they are doing at this moment.",e:["I usually drink tea, but today I am drinking coffee.","He works in a bank. Now he is having lunch."],tip:"Clue words: every day, usually, often → simple. now, look!, at the moment → continuous.",
 x:[{k:'tiles',items:[["He usually walks to work.","U odatda ishga piyoda boradi."],["Today he is taking a taxi.","Bugun u taksida ketyapti."],["What are you doing now?","Hozir nima qilyapsiz?"]]},
