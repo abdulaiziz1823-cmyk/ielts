@@ -150,6 +150,8 @@ mark.hl{background:#ffd9a8;color:inherit;border-radius:4px;padding:1px 2px;curso
 .nl .ig{width:130px;margin:0 6px;vertical-align:middle}
 .nl.ok .ig{border-color:var(--grn);background:var(--okbg)}.nl.bad .ig{border-color:var(--red);background:var(--badbg)}
 .nans{color:var(--grn);font-weight:700;font-size:15px;white-space:nowrap}
+.wex .wsteps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.wex .wstep.on{box-shadow:0 0 0 3px #ff8a00}.wex .wtip{font-weight:600;color:var(--ink);margin:12px 0 0}
+.phr{display:grid;gap:10px;margin-top:10px}.ph{padding:12px 16px;border-radius:14px;background:var(--card2);display:grid;gap:4px}.ph b{font-size:1.05em}.ph span{color:var(--ink)}.ph i{color:var(--mute);font-size:.93em}
 .akey{margin-top:16px;border-radius:16px;background:var(--card2);padding:16px 20px}.akey h3{margin:0 0 10px}
 .akey ol{margin:0;padding-left:24px;columns:2;column-gap:28px}.akey li{margin:4px 0;break-inside:avoid}.akey .y{color:var(--mute);font-size:14px}
 .akey .y.ok{color:var(--grn)}.akey .y.bad{color:var(--red);text-decoration:line-through}
@@ -978,7 +980,19 @@ const IV1=[
 const IDAYS={
   // 1:{t:'Listening 1 · Reading 1', video:'https://youtu.be/…', listening:{…}, reading:{…}},
   // 2:{t:'Writing Task 1', video:'https://youtu.be/…', writing:{…}},
-  1:{video:'https://drive.google.com/file/d/1h8fEcIjdWQ5ImlbcxNGpQVV3vX6ixe9K/view',listening:{title:'Section 1 · Music Alive Agency',audio:'audio/listening-1.mp3',player:'Part 1 audio',key:true,groups:[
+  1:{video:'https://drive.google.com/file/d/1h8fEcIjdWQ5ImlbcxNGpQVV3vX6ixe9K/view',watch:{yt:'Y681hXWwhQY',title:'The benefits of doing nothing · BBC 6 Minute English',phrases:[
+    ['kick back','dam olmoq, hech narsa qilmay bemalol hordiq chiqarmoq','On Sundays I just kick back at home and watch films.'],
+    ['(as) busy as a bee','juda band, ari kabi tinim bilmay ishlayotgan','My mum is always as busy as a bee before the holidays.'],
+    ['on the move','doim harakatda, bir joyda turmaydigan','Students are always on the move between classes.'],
+    ['do absolutely nothing','mutlaqo hech narsa qilmaslik','Sometimes it is good to do absolutely nothing for an hour.'],
+    ['evolve','asta-sekin rivojlanmoq, evolyutsiya yo‘li bilan o‘zgarmoq','Animals evolve to survive in their environment.'],
+    ['industrious','mehnatkash, tirishqoq','Ants are known as industrious insects.'],
+    ['colony','koloniya – birga yashaydigan hayvonlar to‘dasi (chumolilar, dengiz qushlari)','A colony of ants can have thousands of members.'],
+    ['productive','samarali, unumli – sarflangan kuchga nisbatan ko‘p natija beradigan','I am more productive in the morning.'],
+    ['Necessity is the mother of invention.','Zarurat ixtironing onasidir – kerak bo‘lsa, odam albatta yo‘lini topadi.','We had no table, so we used a box – necessity is the mother of invention!'],
+    ['switch off','xayolni bo‘shatib dam olmoq, tashvishlarni o‘ylamay qo‘ymoq','After work I go for a walk to switch off.'],
+    ['three-toed sloth','uch barmoqli yalqov – dunyodagi eng sekin hayvon','A three-toed sloth moves only about 30 cm per minute.']]},
+  listening:{title:'Section 1 · Music Alive Agency',audio:'audio/listening-1.mp3',player:'Part 1 audio',key:true,groups:[
    {h:'Questions 1–10',i:'Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.',kind:'gap',notes:{title:'Music Alive Agency',ex:['Contact person','Jim Granley']},q:[
     ['Members’ details are on a ___','database'],
     ['Type of music represented: modern music (___ and jazz)','rock'],
@@ -1320,6 +1334,29 @@ function akeyHTML(qs,s){
   return `<li><b>${esc(String(iAns(x)).split('|')[0])}</b> ${v?`<span class="y ${ok?'ok':'bad'}">${esc(v)}</span>`:'<span class="y">— javob yo‘q</span>'}</li>`}).join('')}</ol></div>`}
 const fmtT=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>', PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+/* Video listening exercise: the same YouTube video watched 4 times at 1x, 1.5x, 2x, then 1x again. */
+const WRATES=[1,1.5,2,1];
+const wexNext=st=>WRATES.findIndex((_,k)=>!st[k]);const wexTxt=st=>{const d=st.filter(Boolean).length,i=wexNext(st);return i<0?'✓ 4 marta ko‘rildi. Barakalla!':`${d}/4 marta ko‘rildi · navbatdagi: ${i+1}-marta (${WRATES[i]}x)`};
+function watchHTML(n,w){
+ const st=ieltsS(n).watch||[];setTimeout(wexInit,0);
+ return `<section class="box itest wex" data-n="${n}"><div class="ihead"><div><div class="kind">Listening · Video mashq</div><h2>${esc(w.title)}</h2></div></div>
+ <p class="ptxt">Videoni <b>4 marta</b> ko‘ring: 1) oddiy tezlikda, 2) 1.5x, 3) 2x, 4) yana oddiy tezlikda. Tugmani bosing: video boshidan shu tezlikda boshlanadi.</p>
+ <div class="wsteps">${WRATES.map((r,i)=>`<button class="btn ${st[i]?'':'dark'} wstep" data-wstep="${i}">${st[i]?'✓ ':''}${i+1}-marta · ${r}x</button>`).join('')}</div>
+ <div class="vid"><iframe id="wexP" src="https://www.youtube.com/embed/${w.yt}?enablejsapi=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" title="${esc(w.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+ <p class="wtip" id="wexT">${wexTxt(st)}</p>
+ <h3 style="margin-top:22px">Kerakli iboralar</h3><div class="phr">${w.phrases.map(([e,u,x])=>`<div class="ph"><b>${esc(e)}</b><span>${esc(u)}</span>${x?`<i>${esc(x)}</i>`:''}</div>`).join('')}</div></section>`}
+var wexPl=null,wexStep=-1;
+function wexInit(){const f=document.getElementById('wexP');if(!f||f.dataset.h)return;f.dataset.h=1;wexPl=null;
+ if(!ytApi)ytApi=new Promise(res=>{if(window.YT&&YT.Player)return res();window.onYouTubeIframeAPIReady=res;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)});
+ ytApi.then(()=>{if(!document.body.contains(f))return;const p=new YT.Player(f,{events:{onReady:()=>{wexPl=p},onStateChange:e=>{
+  if(e.data!==YT.PlayerState.ENDED||wexStep<0)return;const sec=f.closest('.wex');if(!sec)return;const n=+sec.dataset.n,s=ieltsS(n);
+  s.watch=s.watch||[];s.watch[wexStep]=true;save();const done=s.watch.filter(Boolean).length;
+  const b=sec.querySelector(`[data-wstep="${wexStep}"]`);if(b){b.classList.remove('dark','on');b.textContent=`✓ ${wexStep+1}-marta · ${WRATES[wexStep]}x`}
+  const t=sec.querySelector('#wexT');if(t)t.textContent=wexTxt(s.watch);
+  {const i=wexNext(s.watch);toast(i<0?'Video 4 marta ko‘rildi. Barakalla!':`${wexStep+1}-marta tugadi. Endi ${i+1}-marta: ${WRATES[i]}x`)};wexStep=-1}}})})}
+function wexPlay(i){if(!wexPl){toast('Video yuklanmoqda, bir soniyadan keyin yana bosing');wexInit();return}
+ wexStep=i;document.querySelectorAll('.wstep').forEach(b=>b.classList.toggle('on',+b.dataset.wstep===i));
+ wexPl.setPlaybackRate(WRATES[i]);wexPl.seekTo(0,true);wexPl.playVideo();setTimeout(()=>{try{wexPl.setPlaybackRate(WRATES[i])}catch(e){}},800)}
 function aplyHTML(src,label){
  return `<div class="aply"><button class="apb" aria-label="Ijro etish">${PLAY}</button><div class="apm"><b>${esc(label||'Audio')}</b><input class="aps" type="range" min="0" max="1000" value="0" step="1" aria-label="Audio joyi"></div><span class="apt">0:00</span><audio preload="metadata" src="${esc(src)}"></audio></div>`}
 function iTestHTML(n,k){
@@ -1360,7 +1397,7 @@ function vIDay(n){
  const live=ps.length?`${videosHTML(ps,n,s)}${ps.every(u=>/drive\.google\.com/.test(u))?'':`<p class="ptxt" id="vidP" style="font-weight:600;color:var(--ink);margin-top:12px">${vidTxt(s,ps.length)}</p>`}`:`<div class="vid"><span class="play">${ICON.play}</span><em>${n}-kun video darsi tez orada qo‘shiladi</em></div>`;
  return `<div class="dbar"><a href="#ielts" aria-label="Orqaga">‹</a><h1>IELTS ${n}-kun <span>· ${esc(d.t)}</span></h1></div>
  <div class="dtabs" style="grid-template-columns:repeat(${ks.length+1},minmax(0,1fr))" role="tablist">${tab('live',ICON.cam,'Jonli dars')}${ks.map(k=>tab(k,{w:ICON.pen,l:ICON.spk,r:ICON.doc,v:ICON.book}[k],iTitle[k])).join('')}</div>
- ${pane('live',live)}${ks.map(k=>pane(k,iTestHTML(n,k))).join('')}
+ ${pane('live',live)}${ks.map(k=>pane(k,iTestHTML(n,k)+(k==='l'&&d.watch?watchHTML(n,d.watch):''))).join('')}
  <div class="pager">${n>1?`<a class="btn" href="#ielts-${n-1}">← ${n-1}-kun</a>`:'<span></span>'}${n<30?`<a class="btn dark" href="#ielts-${n+1}">${n+1}-kun →</a>`:''}</div>`;
 }
 function iCheck(n,k){
@@ -1571,6 +1608,7 @@ document.addEventListener('click',e=>{
  if(b.classList.contains('fhit')){const c=b.parentElement;flip(c,!c.classList.contains('on'));return}
  if(b.dataset.flipall){const on=b.dataset.flipall==='0';b.dataset.flipall=on?'1':'0';b.closest('.pane,main').querySelectorAll('.flip').forEach(c=>flip(c,on));return}
  if(b.dataset.say){say(b.dataset.say);return}
+ if(b.dataset.wstep!=null){wexPlay(+b.dataset.wstep);return}
  if(b.dataset.tab){dayTab=b.dataset.tab;document.querySelectorAll('.dtab').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.pane!==dayTab);return}
  if(b.id==='fullBtn'){const p=document.querySelector(`.pane[data-pane="${dayTab}"]`);
    if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return}
