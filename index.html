@@ -130,6 +130,30 @@ input{font:inherit;font-size:16px}
 .itest{margin-bottom:24px}
 .ihead{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:14px}.ihead h2{margin:2px 0 0}
 .iaud{width:100%;margin:0 0 16px}
+/* listening lesson: audio bar, notes form, highlighter, answer key */
+.aply{position:sticky;top:72px;z-index:5;display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin:0 0 18px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.apb{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,#ff9124,var(--or2));color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(255,120,0,.35)}
+.apb svg{width:22px;height:22px}
+.apm{flex:1;min-width:0}.apm b{display:block;font-size:15px;margin-bottom:6px}
+.aps{width:100%;accent-color:#ff8a00;height:6px;cursor:pointer}
+.apt{flex:none;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;min-width:92px;text-align:right}
+.hlbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hlbar .btn[aria-pressed=true]{background:#ffe08a;color:#3a2a00;border-color:#f1c232}
+mark.hl{background:#ffd9a8;color:inherit;border-radius:4px;padding:1px 2px;cursor:pointer}
+[data-theme=dark] mark.hl{background:#7a4a12}
+.nbox{border:1px solid var(--line);border-radius:18px;padding:18px 22px;background:var(--card);margin:6px 0 10px}
+.nbox .nt{text-align:center;font-size:19px;font-weight:800;margin:0 0 12px}
+.nex{background:var(--card2);border-radius:12px;padding:10px 14px;margin-bottom:12px;color:var(--mute);font-size:15px}.nex small{display:block;font-style:italic;font-size:13px}.nex i{color:var(--ink)}
+.nl{margin:0;padding:9px 6px;line-height:2.1;border-radius:10px;font-size:16.5px}
+.nl.sub{padding:2px 6px}.nl.ind{padding-left:26px}
+.nl .qn{display:inline-grid;width:26px;height:26px;font-size:13px;vertical-align:middle;margin:0 2px 0 6px}
+.nl .ig{width:130px;margin:0 6px;vertical-align:middle}
+.nl.ok .ig{border-color:var(--grn);background:var(--okbg)}.nl.bad .ig{border-color:var(--red);background:var(--badbg)}
+.nans{color:var(--grn);font-weight:700;font-size:15px;white-space:nowrap}
+.akey{margin-top:16px;border-radius:16px;background:var(--card2);padding:16px 20px}.akey h3{margin:0 0 10px}
+.akey ol{margin:0;padding-left:24px;columns:2;column-gap:28px}.akey li{margin:4px 0;break-inside:avoid}.akey .y{color:var(--mute);font-size:14px}
+.akey .y.ok{color:var(--grn)}.akey .y.bad{color:var(--red);text-decoration:line-through}
+@media(max-width:600px){.akey ol{columns:1}.nbox{padding:14px}.apt{min-width:0}}
 .igh{margin:18px 0 8px}.igh:first-child{margin-top:0}.igh h3{font-size:17px;font-weight:800}.igh p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .iq{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--card2);margin-bottom:8px;border:2px solid transparent}
 .iq.ok{border-color:var(--grn);background:var(--okbg)}.iq.bad{border-color:var(--red);background:var(--badbg)}
@@ -954,7 +978,19 @@ const IV1=[
 const IDAYS={
   // 1:{t:'Listening 1 · Reading 1', video:'https://youtu.be/…', listening:{…}, reading:{…}},
   // 2:{t:'Writing Task 1', video:'https://youtu.be/…', writing:{…}},
-  1:{vocab:{title:'Vocabulary · Thinking and believing',words:IV1,x:[
+  1:{listening:{title:'Section 1 · Music Alive Agency',audio:'audio/listening-1.mp3',player:'Part 1 audio',key:true,groups:[
+   {h:'Questions 1–10',i:'Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.',kind:'gap',notes:{title:'Music Alive Agency',ex:['Contact person','Jim Granley']},q:[
+    ['Members’ details are on a ___','database'],
+    ['Type of music represented: modern music (___ and jazz)','rock'],
+    ['Newsletter comes out once a ___','fortnight'],
+    ['Cost of adult membership: £___','45|£45|45 pounds|forty-five|forty five'],
+    ['Current number of members: ___','750|seven hundred and fifty'],
+    ['Facilities include: rehearsal rooms and a ___','studio'],
+    ['There is no charge for ___ advice','legal'],
+    ['– a recent ___','recording','To become a member, send:\n– a letter with contact details'],
+    ['Address: 707, ___ Street, Marbury','Keppax'],
+    ['Contact email: music.___@bsu.co.uk','talent']]}]},
+  vocab:{title:'Vocabulary · Thinking and believing',words:IV1,x:[
    {k:'match',t:'So‘z va tarjima (1)',n:'Match the words',items:IV1.slice(0,12)},
    {k:'match',t:'So‘z va tarjima (2)',n:'Match the words',items:IV1.slice(12)},
    {k:'blank',t:'Gapni to‘ldiring',n:'Sentence completion',i:'IELTS uslubidagi gaplar. Har bir gapga ma’nosi va grammatikasi mos so‘zni tanlang.',r:"Avval gapning ma’nosini tushuning, keyin bo‘sh joydan oldingi va keyingi so‘zlarga qarang (against, that, a / an).",items:[
@@ -1262,21 +1298,36 @@ function iqHTML(x,s,checked){
  const labels=k==='mcq'?x.q[1]:opts;
  return `<div class="iq ${cls}" data-q="${x.n}">${num}<div class="iqb"><p>${esc(x.q[0])}</p><div class="iopts ${k==='mcq'?'col':''}">${opts.map((o,j)=>`<button class="io" data-q="${x.n}" data-v="${esc(o)}" aria-pressed="${norm(v||'')===norm(o)}" ${checked?'disabled':''}>${esc(labels[j])}</button>`).join('')}</div>${fix}</div></div>`;
 }
+function nlHTML(x,s,checked){
+ const v=(s.a||{})[x.n], ok=checked&&iRight(x,v), cls=checked?(ok?'ok':'bad'):'';
+ const [a,b]=x.q[0].split('___'), pre=x.q[2]?String(x.q[2]).split('\n').map(l=>`<p class="nl sub ${/^[–-]/.test(l)?'ind':''}">${esc(l)}</p>`).join(''):'';
+ const ind=/^[–-]/.test(x.q[0])?'ind':'';
+ return `${pre}<p class="nl ${ind} ${cls}" data-q="${x.n}">${esc(a)}<span class="qn">${x.n}</span><input class="ig" data-q="${x.n}" value="${esc(v||'')}" ${checked?'disabled':''} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${x.n}-savol javobi">${esc(b||'')}${checked&&!ok?` <span class="nans">✓ ${esc(String(iAns(x)).split('|')[0])}</span>`:''}</p>`}
+function akeyHTML(qs,s){
+ return `<div class="akey"><h3>To‘g‘ri javoblar</h3><ol>${qs.map(x=>{const v=(s.a||{})[x.n],ok=iRight(x,v);
+  return `<li><b>${esc(String(iAns(x)).split('|')[0])}</b> ${v?`<span class="y ${ok?'ok':'bad'}">${esc(v)}</span>`:'<span class="y">— javob yo‘q</span>'}</li>`}).join('')}</ol></div>`}
+const fmtT=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>', PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+function aplyHTML(src,label){
+ return `<div class="aply"><button class="apb" aria-label="Ijro etish">${PLAY}</button><div class="apm"><b>${esc(label||'Audio')}</b><input class="aps" type="range" min="0" max="1000" value="0" step="1" aria-label="Audio joyi"></div><span class="apt">0:00</span><audio preload="metadata" src="${esc(src)}"></audio></div>`}
 function iTestHTML(n,k){
  const t=iTest(n,k), s=ieltsS(n)[k]||{}, checked=!!s.checked;
  if(!t)return `<div class="box"><h2>${iTitle[k]} tez orada</h2><p style="color:var(--mute);margin:0">Test qo‘shilgach shu yerda ko‘rinadi.</p></div>`;
  if(k==='w')return iWriteHTML(n,t,s);
  if(k==='v')return iVocabHTML(n,t);
  const qs=iQs(t), right=qs.filter(x=>iRight(x,(s.a||{})[x.n])).length;
- let last=null;const body=qs.map(x=>{const head=x.g!==last?`<div class="igh"><h3>${esc(x.g.h||'')}</h3>${x.g.i?`<p>${esc(x.g.i)}</p>`:''}</div>`:'';last=x.g;return head+iqHTML(x,s,checked)}).join('');
+ const body=(t.groups||[]).map(g=>{const xs=qs.filter(x=>x.g===g),head=`<div class="igh"><h3>${esc(g.h||'')}</h3>${g.i?`<p>${esc(g.i)}</p>`:''}</div>`;
+  if(g.notes)return head+`<div class="nbox">${g.notes.title?`<h3 class="nt">${esc(g.notes.title)}</h3>`:''}${g.notes.ex?`<div class="nex"><small>Example</small>${esc(g.notes.ex[0])}: <i>${esc(g.notes.ex[1])}</i></div>`:''}${xs.map(x=>nlHTML(x,s,checked)).join('')}</div>`;
+  return head+xs.map(x=>iqHTML(x,s,checked)).join('')}).join('');
  const yt=k==='l'&&t.audio?String(t.audio).match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/):null;
  const media=k!=='l'||!t.audio?'':yt?`<div class="vid" style="margin-bottom:16px"><iframe src="https://www.youtube.com/embed/${yt[1]}?rel=0&playsinline=1" title="Listening audio" allow="encrypted-media" allowfullscreen></iframe></div>`
-  :`<audio class="iaud" controls preload="metadata" src="${esc(t.audio)}"></audio>`;
+  :t.player?aplyHTML(t.audio,t.player):`<audio class="iaud" controls preload="metadata" src="${esc(t.audio)}"></audio>`;
  const pdf=t.pdf?`<a class="btn" href="${esc(t.pdf)}" target="_blank" rel="noopener">PDF ↗</a>`:'';
  const result=checked?`<div class="ires"><b>${right}/${qs.length}</b> to‘g‘ri${s.first!=null?` · birinchi urinish: ${s.first}/${qs.length} (+${s.first*CONFIG.pointsPerAnswer} ball)`:''}</div>`:'';
  const foot=`<div class="ifoot">${checked?`<button class="btn" data-iretry="${k}">Qayta ishlash</button>`:`<button class="btn dark" data-icheck="${k}">Tekshirish</button>`}<span class="fb">${checked?'':`${Object.values(s.a||{}).filter(v=>v!=='').length}/${qs.length} javob berildi`}</span></div>`;
- const qbox=`<div class="iqs">${result}${body}${foot}</div>`;
- const head=`<div class="ihead"><div><div class="kind">${iTitle[k]}</div><h2>${esc(t.title||'')}</h2></div>${pdf}</div>`;
+ const qbox=`<div class="iqs">${result}${body}${checked&&t.key?akeyHTML(qs,s):''}${foot}</div>`;
+ const hl=k!=='w'?`<button class="btn hlb" data-hl aria-pressed="${HL}" title="Matnni sichqoncha bilan belgilang">🖍 Belgilash</button><button class="btn" data-hlclear>Tozalash</button>`:'';
+ const head=`<div class="ihead"><div><div class="kind">${iTitle[k]}</div><h2>${esc(t.title||'')}</h2></div><div class="hlbar">${hl}${pdf}</div></div>`;
  if(k==='r')return `<section class="box itest">${head}<div class="rsplit"><article class="passage">${String(t.passage||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</article>${qbox}</div></section>`;
  return `<section class="box itest">${head}${media}${qbox}</section>`;
 }
@@ -1475,6 +1526,27 @@ function nameModal(first){
 }
 
 /* events */
+let HL=true;
+document.addEventListener('click',e=>{
+ const pb=e.target.closest('.apb');if(pb){const a=pb.parentElement.querySelector('audio');if(a.paused){document.querySelectorAll('audio,video').forEach(m=>{if(m!==a)m.pause()});a.play().catch(()=>toast('Audio ochilmadi'))}else a.pause();return}
+ const hb=e.target.closest('[data-hl]');if(hb){HL=!HL;document.querySelectorAll('[data-hl]').forEach(x=>x.setAttribute('aria-pressed',String(HL)));return}
+ if(e.target.closest('[data-hlclear]')){document.querySelectorAll('mark.hl').forEach(unmark);return}
+ const mk=e.target.closest('mark.hl');if(mk&&HL){unmark(mk);return}
+},true);
+function unmark(m){const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()}
+document.addEventListener('mouseup',()=>{if(!HL)return;const sel=getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return;
+ const r=sel.getRangeAt(0),box=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+ if(!box.closest('.itest')||box.closest('input,textarea,button,.aply'))return;
+ const frag=r.cloneContents();if(frag.querySelector&&frag.querySelector('input,button,textarea,audio,mark'))return;
+ if(!r.toString().trim())return;
+ const m=document.createElement('mark');m.className='hl';try{m.appendChild(r.extractContents());r.insertNode(m)}catch(err){}
+ sel.removeAllRanges()});
+const aplyOf=a=>a.closest('.aply');
+['timeupdate','loadedmetadata','play','pause','ended'].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target;if(!(a instanceof HTMLAudioElement))return;const p=aplyOf(a);if(!p)return;
+ const d=a.duration||0;p.querySelector('.apt').textContent=fmtT(a.currentTime)+' / '+fmtT(d);
+ if(!p.dataset.drag)p.querySelector('.aps').value=d?Math.round(a.currentTime/d*1000):0;
+ p.querySelector('.apb').innerHTML=a.paused?PLAY:PAUSE;p.querySelector('.apb').setAttribute('aria-label',a.paused?'Ijro etish':'To‘xtatish')},true));
+document.addEventListener('input',e=>{if(!e.target.classList.contains('aps'))return;const p=aplyOf(e.target),a=p.querySelector('audio');if(a.duration){a.currentTime=e.target.value/1000*a.duration}},true);
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.id==='themeBtn'){const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;S.theme=dark?'light':'dark';save();shell();return}
