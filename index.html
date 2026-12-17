@@ -989,7 +989,19 @@ const IDAYS={
     ['There is no charge for ___ advice','legal'],
     ['– a recent ___','recording','To become a member, send:\n– a letter with contact details'],
     ['Address: 707, ___ Street, Marbury','Keppax'],
-    ['Contact email: music.___@bsu.co.uk','talent']]}]},
+    ['Contact email: music.___@bsu.co.uk','talent']]},
+   {part:'Test 2 · Part 1',title:'The London Relocation Services',audio:'audio/listening-3.mp3',player:'Test 2 · Part 1 audio',
+    h:'Questions 11–20',i:'Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.',kind:'gap',notes:{title:'The London Relocation Services',ex:['Customer’s name','Anna Woods']},q:[
+    ['Current address: 118 ___ Park, Ballysillan','Fordyce','Customer’s personal details'],
+    ['Phone No: ___ (Mobile)','07840051963|07840 051963|0784 0051963|07840 051 963','Postcode: BT14 9BJ'],
+    ['Anna is hoping to find work as a ___','nurse','Other information'],
+    ['She needs to find a ___ school for her son.','primary'],
+    ['Her preferred location is in the ___ of the city.','south','Requirements for the new property\nLocation'],
+    ['Her husband would like to be near a ___','tube|tube station'],
+    ['Her son would prefer to be close to a ___','park'],
+    ['She would like to live in a ___','house','Property details'],
+    ['She would prefer ___ bedrooms','3|three'],
+    ['A small ___ is also desirable','office|home office']]}]},
   vocab:{title:'Vocabulary · Thinking and believing',words:IV1,x:[
    {k:'match',t:'So‘z va tarjima (1)',n:'Match the words',items:IV1.slice(0,12)},
    {k:'match',t:'So‘z va tarjima (2)',n:'Match the words',items:IV1.slice(12)},
@@ -1316,7 +1328,7 @@ function iTestHTML(n,k){
  if(k==='w')return iWriteHTML(n,t,s);
  if(k==='v')return iVocabHTML(n,t);
  const qs=iQs(t), right=qs.filter(x=>iRight(x,(s.a||{})[x.n])).length;
- const body=(t.groups||[]).map(g=>{const xs=qs.filter(x=>x.g===g),head=`<div class="igh"><h3>${esc(g.h||'')}</h3>${g.i?`<p>${esc(g.i)}</p>`:''}</div>`;
+ const body=(t.groups||[]).map(g=>{const xs=qs.filter(x=>x.g===g),head=(g.audio?`<div class="ihead" style="margin-top:34px;padding-top:22px;border-top:2px dashed var(--line,#ddd)"><div><div class="kind">${esc(g.part||'')}</div><h2>${esc(g.title||'')}</h2></div></div>`+aplyHTML(g.audio,g.player||'Audio'):'')+`<div class="igh"><h3>${esc(g.h||'')}</h3>${g.i?`<p>${esc(g.i)}</p>`:''}</div>`;
   if(g.notes)return head+`<div class="nbox">${g.notes.title?`<h3 class="nt">${esc(g.notes.title)}</h3>`:''}${g.notes.ex?`<div class="nex"><small>Example</small>${esc(g.notes.ex[0])}: <i>${esc(g.notes.ex[1])}</i></div>`:''}${xs.map(x=>nlHTML(x,s,checked)).join('')}</div>`;
   return head+xs.map(x=>iqHTML(x,s,checked)).join('')}).join('');
  const yt=k==='l'&&t.audio?String(t.audio).match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/):null;
