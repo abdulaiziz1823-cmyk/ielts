@@ -152,6 +152,7 @@ mark.hl{background:#ffd9a8;color:inherit;border-radius:4px;padding:1px 2px;curso
 .nans{color:var(--grn);font-weight:700;font-size:15px;white-space:nowrap}
 .wex .wsteps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.wex .wstep.on{box-shadow:0 0 0 3px #ff8a00}.wex .wtip{font-weight:600;color:var(--ink);margin:12px 0 0}
 .phr{display:grid;gap:10px;margin-top:10px}.ph{padding:12px 16px;border-radius:14px;background:var(--card2);display:grid;gap:4px}.ph b{font-size:1.05em}.ph span{color:var(--ink)}.ph i{color:var(--mute);font-size:.93em}
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
 .akey{margin-top:16px;border-radius:16px;background:var(--card2);padding:16px 20px}.akey h3{margin:0 0 10px}
 .akey ol{margin:0;padding-left:24px;columns:2;column-gap:28px}.akey li{margin:4px 0;break-inside:avoid}.akey .y{color:var(--mute);font-size:14px}
 .akey .y.ok{color:var(--grn)}.akey .y.bad{color:var(--red);text-decoration:line-through}
@@ -417,7 +418,7 @@ if(!S.id){S.id=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toStri
 var syncT=null,BOARD=null,boardAt=0;
 function sync(now){
  if(!CONFIG.board||!S.name)return;clearTimeout(syncT);
- syncT=setTimeout(()=>{const sig=JSON.stringify({id:S.id,name:S.name,p:points(),c:exCount(),...progress()});if(sig===S.sent)return;
+ syncT=setTimeout(()=>{const sig=JSON.stringify({id:S.id,name:S.name,p:points(),c:exCount(),g:gPoints(),i:iPoints(),...progress()});if(sig===S.sent)return;
   fetch(CONFIG.board,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:sig}).then(r=>r.json()).then(j=>{if(j.ok){S.sent=sig;Store.save(S);boardAt=0}}).catch(()=>{})},now?0:1500);
 }
 /* For the teacher's Sheet only: what each day/unit looks like, and exercises tried but not yet right. */
@@ -440,7 +441,7 @@ function progress(){
 function loadBoard(){
  if(!CONFIG.board)return;boardAt=Date.now();
  fetch(CONFIG.board+'?id='+encodeURIComponent(S.id)).then(r=>r.json()).then(j=>{if(j.ok){BOARD=j.rows}}).catch(()=>{if(!Array.isArray(BOARD))BOARD='err'})
-  .finally(()=>{boardAt=Date.now();if(location.hash==='#rating')render()});
+  .finally(()=>{boardAt=Date.now();if(/^#rating/.test(location.hash))render()});
 }
 const save=()=>{Store.save(S);sync()};
 
@@ -1115,6 +1116,10 @@ function exCount(){let c=S.old||0;for(const k in S.days)c+=S.days[k].ex.filter(B
  for(const k in S.ielts||{}){const v=S.ielts[k].v;if(v&&v.ex)c+=v.ex.filter(Boolean).length}return c+ieltsTests()}
 const vidCount=()=>Object.values(S.days).filter(d=>d.video).length+Object.values(S.ielts||{}).filter(d=>d.video).length;
 const points=()=>(exCount()-ieltsTests())*CONFIG.pointsPerExercise+vidCount()*CONFIG.pointsPerVideo+ieltsPts();
+/* the same points, split by course: Grammar (days, Essential English Words, grammar videos) and IELTS (tests, Destination words, IELTS videos) */
+function iPoints(){let x=0,v=0;for(const k in S.ielts||{}){const s=S.ielts[k];if(s.v&&s.v.ex)x+=s.v.ex.filter(Boolean).length;if(s.video)v++}
+ return x*CONFIG.pointsPerExercise+v*CONFIG.pointsPerVideo+ieltsPts()}
+const gPoints=()=>points()-iPoints();
 const vParts=n=>{const u=((MEDIA[n]||{}).video)||((DAYS[n-1]||{}).video)||'';return (Array.isArray(u)?u:[u]).filter(Boolean)};
 const hasVid=n=>vParts(n).some(u=>/\.(mp4|webm)(\?|$)/i.test(u)||(CONFIG.embedVideos&&/(?:youtu\.be\/|v=|embed\/)[\w-]{11}/.test(u)));
 /* Watching per part: s.vp=[{w:seconds watched,d:length}]. Older saves kept one part in s.vw/s.vd. */
@@ -1238,10 +1243,10 @@ function vIelts(){
   const segs=ks.map(k=>`<span class="seg ${iKDone(s,k)?'on':''}"></span>`).join('');
   return `<a class="day ${CONFIG.milestones.includes(n)?'mile':''} ${done?'done':''} ${ready?'':'soon'}" href="#ielts-${n}">${done?`<span class="tick">${ICON.tick}</span>`:''}
   <div class="num">${n}<small>kun</small></div><p>${esc(d.t)}${ready?'':'<br><small>Tez orada</small>'}</p><div class="segs">${segs}</div></a>`}).join('')}</div>
- ${IELTS.some(d=>d.vocab)?`<div class="sec"><h2>IELTS so‘zlari</h2><span>B1–C1 · IELTS uslubidagi mashqlar</span></div>
+ ${IELTS.some(d=>d.vocab)?`<div class="sec"><h2>So‘zlar · Destination C1 & C2</h2><span>IELTS uslubidagi mashqlar</span></div>
  <div class="grid">${IELTS.map((d,i)=>{if(!d.vocab)return '';const n=i+1,v=((S.ielts||{})[n]||{}).v,ok=iKDone((S.ielts||{})[n]||{},'v');
   return `<a class="day unit ${ok?'done':''}" href="#iwords-${n}">${ok?`<span class="tick">${ICON.tick}</span>`:''}
-  <div class="num">${n}<small>to‘plam</small></div><p>${d.vocab.words.length} ta so‘z<br><small>${v?v.ex.filter(Boolean).length:0}/${d.vocab.x.length} mashq</small></p></a>`}).join('')}</div>`:''}`;
+  <div class="num">${n}<small>kun</small></div><p>${d.vocab.words.length} ta so‘z<br><small>${v?v.ex.filter(Boolean).length:0}/${d.vocab.x.length} mashq</small></p></a>`}).join('')}</div>`:''}`;
 }
 function vGrammar(){
  const done=DAYS.filter((_,i)=>dayDone(i+1)).length, nd=nextDay();
@@ -1482,8 +1487,16 @@ function vDay(n){
   <p><a class="btn dark" href="#unit-${n}">Lug‘at mashqlari →</a></p>`:`<div class="box"><h2>Bu kun uchun so‘zlar tez orada</h2><p style="color:var(--mute);margin:0">So‘zlar qo‘shilgach shu yerda ko‘rinadi.</p></div>`)}
  <div class="pager">${n>1?`<a class="btn" href="#day-${n-1}">← ${n-1}-kun</a>`:'<span></span>'}${n<DAYS.length?`<a class="btn dark" href="#day-${n+1}">${n+1}-kun →</a>`:''}</div>`;
 }
-function vWords(){
- return `<section class="hello"><div><h1>So‘zlar</h1><p>Essential English Words · Book 2: so‘zlar, talaffuz, ma’no, tarjima va mashqlar.</p></div></section>
+const crsTab=t=>t?(t==='ielts'?'i':'g'):(S.course||'g');
+const crsTabs=(base,c)=>`<div class="ctabs"><a class="btn ${c==='g'?'dark':''}" href="#${base}-grammar">Grammar</a><a class="btn ${c==='i'?'dark':''}" href="#${base}-ielts">IELTS</a></div>`;
+function vWords(t){
+ const c=crsTab(t);
+ if(c==='i')return `<section class="hello"><div><h1>So‘zlar</h1><p>IELTS · Destination C1 & C2: so‘zlar, talaffuz, ma’no, tarjima va IELTS uslubidagi mashqlar.</p></div></section>${crsTabs('words',c)}
+ <div class="sec"><h2>Destination C1 & C2</h2><span>Har bir kun: so‘zlar va mashqlar</span></div>
+ <div class="grid">${IELTS.map((d,i)=>{if(!d.vocab)return '';const n=i+1,v=((S.ielts||{})[n]||{}).v,ok=iKDone((S.ielts||{})[n]||{},'v');
+  return `<a class="day unit ${ok?'done':''}" href="#iwords-${n}">${ok?`<span class="tick">${ICON.tick}</span>`:''}
+  <div class="num">${n}<small>kun</small></div><p>${esc(d.vocab.title.replace(/^Vocabulary · /,''))}<br><small>${d.vocab.words.length} ta so‘z · ${v?v.ex.filter(Boolean).length:0}/${d.vocab.x.length} mashq</small></p></a>`}).join('')}</div>`;
+ return `<section class="hello"><div><h1>So‘zlar</h1><p>Essential English Words · Book 2: so‘zlar, talaffuz, ma’no, tarjima va mashqlar.</p></div></section>${crsTabs('words',c)}
  <div class="sec"><h2>Essential English Words · Book 2</h2><span>Har bir unit: so‘zlar va 3 ta mashq</span></div>
  <div class="grid">${VOCAB.map(u=>{const has=u.words.length,st=S.units[u.n];
   return `<a class="day unit ${has?'':'soon'} ${unitDone(u.n)?'done':''}" href="#unit-${u.n}">${unitDone(u.n)?`<span class="tick">${ICON.tick}</span>`:''}
@@ -1492,12 +1505,12 @@ function vWords(){
 function vIWords(n){
  const d=IELTS[n-1];if(!d||!d.vocab)return vIelts();
  const nx=IELTS.findIndex((x,i)=>i>=n&&x.vocab)+1;
- return `<a class="back" href="#ielts">← IELTS</a><div class="lhead"><div><div class="num">${n}<small>to‘plam</small></div><h1>IELTS so‘zlari</h1></div></div>${iVocabHTML(n,d.vocab)}
- ${nx?`<div class="pager"><span></span><a class="btn dark" href="#iwords-${nx}">Keyingi to‘plam →</a></div>`:''}`;
+ return `<a class="back" href="#words-ielts">← Destination C1 & C2</a><div class="lhead"><div><div class="num">${n}<small>kun</small></div><h1>Destination C1 & C2</h1></div></div>${iVocabHTML(n,d.vocab)}
+ ${nx?`<div class="pager"><span></span><a class="btn dark" href="#iwords-${nx}">Keyingi kun →</a></div>`:''}`;
 }
 function vUnit(n){
  const u=VOCAB[n-1];if(!u)return vWords();
- const head=`<a class="back" href="#words">← Barcha unitlar</a><div class="lhead"><div><div class="num">${n}<small>unit</small></div><h1>Essential English Words 2</h1></div>
+ const head=`<a class="back" href="#words-grammar">← Barcha unitlar</a><div class="lhead"><div><div class="num">${n}<small>unit</small></div><h1>Essential English Words 2</h1></div>
  <div class="lprog"><span id="dProgT">${unitS(n).ex.filter(Boolean).length}/3 mashq bajarildi</span><div id="dProg" style="width:min(100%,280px)">${segHTML(unitS(n),false)}</div></div></div>`;
  if(!u.words.length)return head+`<div class="box" style="margin-bottom:40px"><h2>Bu unit tez orada to‘ldiriladi</h2><p style="color:var(--mute)">So‘zlar qo‘shilgach, mashqlar avtomatik paydo bo‘ladi.</p></div>`;
  /* half the unit is matched, the other half spelled, so every word gets practised */
@@ -1512,19 +1525,21 @@ function vUnit(n){
  ${defs.map((d,i)=>exHTML(`u${n}-${i}`,d,i,st(i))).join('')}
  <div class="pager">${n>1?`<a class="btn" href="#unit-${n-1}">← ${n-1}-unit</a>`:'<span></span>'}${n<VOCAB.length?`<a class="btn dark" href="#unit-${n+1}">${n+1}-unit →</a>`:''}</div>`;
 }
-function vRating(){
- const me={n:S.name||'Siz',p:points(),c:exCount(),me:true};
+function vRating(t){
+ const c=crsTab(t),ie=c==='i',sc=r=>ie?(r.i||0):(r.g==null?r.p:r.g);
+ const me={n:S.name||'Siz',p:ie?iPoints():gPoints(),me:true};
  if(CONFIG.board&&Date.now()-boardAt>20000)loadBoard();
- const others=Array.isArray(BOARD)?BOARD.filter(r=>!r.me):[];
+ const others=Array.isArray(BOARD)?BOARD.filter(r=>!r.me).map(r=>({n:r.n,p:sc(r)})):[];
  const note=!CONFIG.board?'Natijangiz shu qurilmada saqlanadi.':BOARD===null?'Reyting yuklanmoqda…':BOARD==='err'?'Reytingni yuklab bo‘lmadi. Internetni tekshiring.':'Barcha o‘quvchilar natijasi. Reyting har safar ochilganda yangilanadi.';
  const rows=[...SAMPLE,...others,me].sort((a,b)=>b.p-a.p||(a.me?-1:b.me?1:0));
  const pos=rows.indexOf(me)+1, top=rows.slice(0,3);
  const solo=rows.length===1;
  const pod=[[top[1],2],[top[0],1],[top[2],3]].filter(([r])=>r).map(([r,k])=>`<div class="pod ${k===1?'p1':''}"><div class="num">${k}</div><div class="nm">${esc(r.n)}${r.me?' (siz)':''}</div><div class="pt">${r.p} ball</div></div>`).join('');
- return `<section class="hello"><div><h1>Reyting</h1><p>${solo?`Sizda hozir <b>${me.p} ball</b> bor`:`Siz hozir <b>${pos}-o‘rindasiz</b> · ${me.p} ball`}. Har bir to‘liq va to‘g‘ri bajarilgan mashq +${CONFIG.pointsPerExercise} ball, oxirigacha ko‘rilgan video dars +${CONFIG.pointsPerVideo} ball. IELTS testlarida har bir to‘g‘ri javob +${CONFIG.pointsPerAnswer} ball (birinchi urinishda), Writing +${CONFIG.pointsPerWriting} ball.</p></div></section>
+ const how=ie?`Listening va Reading testlarida har bir to‘g‘ri javob +${CONFIG.pointsPerAnswer} ball (birinchi urinishda), Writing +${CONFIG.pointsPerWriting} ball, Destination so‘z mashqi +${CONFIG.pointsPerExercise} ball, oxirigacha ko‘rilgan jonli dars +${CONFIG.pointsPerVideo} ball.`:`Har bir to‘liq va to‘g‘ri bajarilgan mashq +${CONFIG.pointsPerExercise} ball, oxirigacha ko‘rilgan video dars +${CONFIG.pointsPerVideo} ball.`;
+ return `<section class="hello"><div><h1>Reyting · ${ie?'IELTS':'Grammar'}</h1><p>${solo?`Sizda hozir <b>${me.p} ball</b> bor`:`Siz hozir <b>${pos}-o‘rindasiz</b> · ${me.p} ball`}. ${how}</p></div></section>${crsTabs('rating',c)}
  ${solo?'':`<div class="podium">${pod}</div>`}
- <div class="tbl"><table><thead><tr><th>O‘rin</th><th>Ism</th><th>Ball</th><th>Mashqlar</th></tr></thead>
- <tbody>${rows.map((r,i)=>`<tr class="${r.me?'meRow':''}"><td class="rk">${i+1}</td><td>${esc(r.n)}${r.me?'<span class="you">Siz</span>':''}</td><td><b>${r.p}</b></td><td>${r.c}</td></tr>`).join('')}</tbody></table></div>
+ <div class="tbl"><table><thead><tr><th>O‘rin</th><th>Ism</th><th>${ie?'IELTS':'Grammar'} ball</th></tr></thead>
+ <tbody>${rows.map((r,i)=>`<tr class="${r.me?'meRow':''}"><td class="rk">${i+1}</td><td>${esc(r.n)}${r.me?'<span class="you">Siz</span>':''}</td><td><b>${r.p}</b></td></tr>`).join('')}</tbody></table></div>
  <p class="small">${note}</p>`;
 }
 
@@ -1536,15 +1551,16 @@ const ROUTES=[
  [/^game-wheel$/,()=>vWheel(),'home'],
  [/^ielts$/,()=>vIelts(),'home'],
  [/^ielts-(\d+)$/,m=>vIDay(+m[1]),'home'],
- [/^words$/,()=>vWords(),'words'],
+ [/^words(?:-(ielts|grammar))?$/,m=>vWords(m[1]),'words'],
  [/^unit-(\d+)$/,m=>vUnit(+m[1]),'words'],
- [/^iwords-(\d+)$/,m=>vIWords(+m[1]),'ielts'],
- [/^rating$/,()=>vRating(),'rating']
+ [/^iwords-(\d+)$/,m=>vIWords(+m[1]),'words'],
+ [/^rating(?:-(ielts|grammar))?$/,m=>vRating(m[1]),'rating']
 ];
 let curPath=null;
 function render(){
  const h=location.hash.slice(1);
  for(const k in REG)delete REG[k];pickL=null;
+ const crs=/^(ielts|iwords)/.test(h)?'i':/^(grammar|day-|unit-|game)/.test(h)?'g':null;if(crs&&S.course!==crs){S.course=crs;Store.save(S)}
  if(curPath!==h)dayTab='live';
  let html=vHome(),tab='home';
  for(const [re,fn,t] of ROUTES){const m=h.match(re);if(m){html=fn(m);tab=t;break}}
