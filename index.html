@@ -198,6 +198,11 @@ body.rfull .rd .passage{position:static;max-height:none;min-height:0}body.rfull 
 body.rfull .rd .kwl{display:none}body.rfull .rd .kw{flex:none;max-height:45vh;overflow:auto;margin-top:10px}
 body.rfull .rd .qbar{position:static;flex:none;margin-top:10px}
 @media(max-width:860px){body.rfull .rd .ihead{align-items:flex-start}body.rfull .itest.rd{display:block;overflow:auto;padding:12px 14px 0}body.rfull .rd .iqs,body.rfull .rd .passage{overflow:visible}body.rfull .rd .kw{max-height:none}body.rfull .rd .qbar{position:sticky;bottom:8px}}
+/* listening in full screen: title, buttons and player stay on top, the questions scroll */
+body.rfull .itest.ls{position:fixed;inset:0;z-index:40;margin:0;border-radius:0;border:0;padding:14px 22px 0;display:flex;flex-direction:column;background:var(--bg);height:100dvh;max-width:none;overflow:hidden}
+body.rfull .ls>.ihead{flex:none;margin-bottom:10px;align-items:center}body.rfull .ls>.aply,body.rfull .ls>.vid,body.rfull .ls>.iaud{flex:none;margin-bottom:10px}body.rfull .ls>.aply{position:relative;top:0}
+body.rfull .ls>.iqs{flex:1;min-height:0;overflow:auto;padding:4px max(8px,calc((100% - 980px)/2)) 24px}body.rfull .ls .iqs .aply{top:0}
+@media(max-width:600px){.ls>.ihead{flex-direction:column}.ls>.ihead .hlbar{gap:6px}.ls>.ihead .hlbar .btn{padding:8px 13px;min-height:42px;font-size:15px}body.rfull .itest.ls{padding:10px 12px 0}body.rfull .ls>.ihead{align-items:flex-start;gap:8px}body.rfull .ls>.aply{padding:8px 12px}}
 .wtask{background:var(--card2);border-radius:16px;padding:16px 18px;margin-bottom:14px;line-height:1.6}.wtask img{display:block;max-width:100%;margin-top:12px;border-radius:10px}
 #wText{width:100%;min-height:320px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:14px;font:inherit;line-height:1.6;resize:vertical}
 .wcount{font-weight:700;color:var(--mute)}
@@ -1422,12 +1427,12 @@ function wexPlay(i){if(!wexPl){toast('Video yuklanmoqda, bir soniyadan keyin yan
  wexPl.setPlaybackRate(WRATES[i]);wexPl.seekTo(0,true);wexPl.playVideo();setTimeout(()=>{try{wexPl.setPlaybackRate(WRATES[i])}catch(e){}},800)}
 function aplyHTML(src,label){
  return `<div class="aply"><button class="apb" aria-label="Ijro etish">${PLAY}</button><div class="apm"><b>${esc(label||'Audio')}</b><input class="aps" type="range" min="0" max="1000" value="0" step="1" aria-label="Audio joyi"></div><span class="apt">0:00</span><audio preload="metadata" src="${esc(src)}"></audio></div>`}
-/* Full-screen reading. The page itself covers the window, so it also works on iPhones, where the browser has no full-screen mode. */
+/* Full-screen reading and listening. The page itself covers the window, so it also works on iPhones, where the browser has no full-screen mode. */
 let RFULL=false,RKEEP=false;
 const fullTxt=()=>RFULL?'✕ Chiqish':'⛶ To‘liq ekran';
 function rFull(on){if(on===RFULL)return;RFULL=on;document.body.classList.toggle('rfull',on);document.querySelectorAll('[data-rfull]').forEach(x=>x.textContent=fullTxt());
  try{const el=document.documentElement;if(on&&el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
- if(!on)document.querySelector('.itest.rd')?.scrollIntoView({block:'start'})}
+ if(!on)document.querySelector('.pane:not([hidden]) .itest')?.scrollIntoView({block:'start'})}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&RFULL&&!RKEEP)rFull(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&RFULL)rFull(false)});
 window.addEventListener('hashchange',()=>rFull(false));
@@ -1459,10 +1464,10 @@ function iTestHTML(n,k){
  const result=checked?`<div class="ires"><b>${right}/${qs.length}</b> to‘g‘ri${s.first!=null?` · birinchi urinish: ${s.first}/${qs.length} (+${s.first*CONFIG.pointsPerAnswer} ball)`:''}</div>`:'';
  const foot=k==='r'?`<div class="ifoot"><span class="fb">${checked?'':`${Object.values(s.a||{}).filter(v=>v!=='').length}/${qs.length} javob berildi`}</span></div>`:`<div class="ifoot">${checked?`<button class="btn" data-iretry="${k}">Qayta ishlash</button>`:`<button class="btn dark" data-icheck="${k}">Tekshirish</button>`}<span class="fb">${checked?'':`${Object.values(s.a||{}).filter(v=>v!=='').length}/${qs.length} javob berildi`}</span></div>`;
  const qbox=`<div class="iqs">${result}${body}${checked&&t.key?akeyHTML(qs,s):''}${foot}</div>`;
- const hl=k!=='w'?`<button class="btn hlb" data-hl aria-pressed="${HL}" title="Matnni sichqoncha bilan belgilang">🖍 Belgilash</button><button class="btn" data-hlclear>Tozalash</button>`+(k==='r'?`<button class="btn dark" data-rfull>${fullTxt()}</button><button class="btn" data-night>${nightTxt()}</button>`:''):'';
+ const hl=k!=='w'?`<button class="btn hlb" data-hl aria-pressed="${HL}" title="Matnni sichqoncha bilan belgilang">🖍 Belgilash</button><button class="btn" data-hlclear>Tozalash</button>`+(k==='r'?`<button class="btn dark" data-rfull>${fullTxt()}</button><button class="btn" data-night>${nightTxt()}</button>`:k==='l'?`<button class="btn dark" data-rfull>${fullTxt()}</button>`:''):'';
  const head=`<div class="ihead"><div><div class="kind">${iTitle[k]}</div><h2>${esc(t.title||'')}</h2></div><div class="hlbar">${hl}${pdf}</div></div>`;
  if(k==='r')return `<section class="box itest rd">${head}${t.part?`<div class="pnote"><b>${esc(t.part)}</b><small>${esc(t.note||'')}</small></div>`:''}<div class="rsplit"><article class="passage">${PHL[n]||String(t.passage||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</article>${qbox}</div>${kwHTML(t,qs,checked)}${qbarHTML(k,qs,s,checked)}</section>`;
- return `<section class="box itest">${head}${media}${qbox}</section>`;
+ return `<section class="box itest ls">${head}${media}${qbox}</section>`;
 }
 function iWriteHTML(n,t,s){
  const min=t.minWords||150, w=wc(s.text);
@@ -1488,7 +1493,7 @@ function iCheck(n,k){
  const t=iTest(n,k), s=ieltsS(n)[k]||(ieltsS(n)[k]={a:{}}), qs=iQs(t);
  const right=qs.filter(x=>iRight(x,(s.a||{})[x.n])).length;
  keepHL();s.checked=true;s.done=true;const first=s.first==null;if(first)s.first=right;save();
- const y=window.scrollY;render();window.scrollTo(0,y);if(RFULL)document.querySelector('.rd .ires')?.scrollIntoView({block:'start'});
+ const y=window.scrollY;render();window.scrollTo(0,y);if(RFULL)document.querySelector('.pane:not([hidden]) .ires')?.scrollIntoView({block:'start'});
  toast(first?`${iTitle[k]}: <b>${right}/${qs.length}</b> to‘g‘ri · +${right*CONFIG.pointsPerAnswer} ball`:`${iTitle[k]}: <b>${right}/${qs.length}</b> to‘g‘ri (mashq uchun)`);
 }
 /* Which lesson's video is on screen: a grammar day (#day-n) or an IELTS day (#ielts-n). */
