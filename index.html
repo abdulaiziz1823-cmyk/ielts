@@ -191,6 +191,9 @@ mark.hl{background:#ffd9a8;color:#1d1200;border-radius:4px;padding:1px 2px;curso
 @media(max-width:600px){.rd .ihead{flex-direction:column}.rd .hlbar{gap:6px}.rd .hlbar .btn{padding:8px 13px;min-height:42px;font-size:15px}.kwr{grid-template-columns:1fr 1fr}.kwr>:nth-child(3){grid-column:1/-1;color:var(--mute)}.kwr.h>:nth-child(3){display:none}.qbar{padding:8px 10px;gap:8px}.qnav{gap:4px}.qnav button{width:30px;height:32px}.qbar .btn{padding-left:14px;padding-right:14px}}
 /* reading in full screen: passage and questions scroll separately, Submit bar stays at the bottom */
 body.rfull{overflow:hidden}
+.rvoc{scroll-margin-top:90px;margin-top:34px}
+/* card without a picture: keep the translation clear of the sound button */
+.fz>strong:first-child{margin-top:52px}
 body.rfull .itest.rd{position:fixed;inset:0;z-index:40;margin:0;border-radius:0;border:0;padding:14px 22px;display:flex;flex-direction:column;background:var(--bg);height:100dvh;max-width:none;overflow:hidden}
 body.rfull .rd .ihead{margin-bottom:10px;align-items:center}body.rfull .rd .pnote{padding:6px 14px;margin-bottom:10px}
 body.rfull .rd .rsplit{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
@@ -464,7 +467,7 @@ function progress(){
  for(const n of Object.keys(S.ielts||{}).sort((a,b)=>a-b)){const s=S.ielts[n],bits=[];
   for(const k of ['l','r'])if(s[k]&&s[k].done){const t=iTest(+n,k);bits.push(`${k==='l'?'L':'R'} ${s[k].first}/${t?iQs(t).length:'?'}`)}
   if(s.w&&s.w.done)bits.push(`W ✓ ${wc(s.w.text)} so‘z`);
-  if(s.v&&s.v.ex&&(s.v.ex.some(Boolean)||s.v.tried.some(Boolean)))bits.push(`lug‘at ${s.v.ex.filter(Boolean).length}/${s.v.ex.length}`);if(s.video)bits.push('video ✓');
+  if(s.v&&s.v.ex&&(s.v.ex.some(Boolean)||s.v.tried.some(Boolean)))bits.push(`lug‘at ${s.v.ex.filter(Boolean).length}/${s.v.ex.length}`);if(s.rv&&s.rv.ex&&(s.rv.ex.some(Boolean)||s.rv.tried.some(Boolean)))bits.push(`R so‘zlar ${s.rv.ex.filter(Boolean).length}/${s.rv.ex.length}`);if(s.video)bits.push('video ✓');
   if(bits.length)days.push(`IELTS ${n}-kun: ${bits.join(', ')}`)}
  return {days:days.join(' · '),err:err.join(' · ')};
 }
@@ -1008,6 +1011,24 @@ const IV1=[
  {w:'intuition',ph:'/ˌɪntjuˈɪʃn/',uz:'intuitsiya, ichki his',d:'knowing something by feeling rather than by reasoning',ex:'Experienced doctors often rely on intuition as well as test results.'},
  {w:'justify',ph:'/ˈdʒʌstɪfaɪ/',uz:'yaxshi sabab ko‘rsatmoq, oqlamoq',d:'to give a good reason for something',ex:'The government must justify spending so much on the new stadium.'}
 ];
+/* Reading 1 (ice cream): 15 useful phrases from the passage, practised under the reading test */
+const RV1=[
+ {w:'chilled desserts',ph:'/tʃɪld dɪˈzɜːts/',uz:'sovitilgan shirinliklar',d:'sweet food that is served cold',ex:'The café sells chilled desserts in summer.'},
+ {w:'come into being',ph:'/kʌm ˈɪntə ˈbiːɪŋ/',uz:'paydo bo‘lmoq, vujudga kelmoq',d:'to start to exist',ex:'Nobody knows exactly how this language came into being.'},
+ {w:'tremendous popularity',ph:'/trəˈmendəs ˌpɒpjuˈlærəti/',uz:'ulkan mashhurlik',d:'the state of being liked by a very large number of people',ex:'Online games enjoy tremendous popularity among teenagers.'},
+ {w:'fondness for',ph:'/ˈfɒndnəs fə/',uz:'… ga mehr, ishtiyoq',d:'a strong liking for something',ex:'My grandfather has a fondness for old films.'},
+ {w:'constructed of',ph:'/kənˈstrʌktɪd əv/',uz:'(biror materialdan) qurilgan',d:'built from a particular material',ex:'The old bridge is constructed of stone.'},
+ {w:'insulated with',ph:'/ˈɪnsjuleɪtɪd wɪð/',uz:'… bilan issiq-sovuqdan himoyalangan',d:'covered with a material that keeps heat in or out',ex:'The walls are insulated with wool to keep the house warm.'},
+ {w:'dairy products',ph:'/ˈdeəri ˈprɒdʌkts/',uz:'sut mahsulotlari',d:'foods made from milk, such as cheese and butter',ex:'Some people cannot eat dairy products.'},
+ {w:'prove difficult',ph:'/pruːv ˈdɪfɪkəlt/',uz:'qiyin bo‘lib chiqmoq',d:'to turn out to be hard to do',ex:'Finding a cheap flat proved difficult.'},
+ {w:'freezing point',ph:'/ˈfriːzɪŋ pɔɪnt/',uz:'muzlash harorati',d:'the temperature at which a liquid becomes solid',ex:'The freezing point of water is 0 degrees C.'},
+ {w:'considerable variation',ph:'/kənˈsɪdərəbl ˌveəriˈeɪʃn/',uz:'sezilarli farq, xilma-xillik',d:'a large amount of difference between things',ex:'There is considerable variation in prices between shops.'},
+ {w:'main consumers',ph:'/meɪn kənˈsjuːməz/',uz:'asosiy iste’molchilar',d:'the people who buy or use something the most',ex:'Young people are the main consumers of fast food.'},
+ {w:'the social scale',ph:'/ðə ˈsəʊʃl skeɪl/',uz:'jamiyatdagi tabaqalar pog‘onasi',d:'the levels of society, from the poorest to the richest',ex:'Education helps people move up the social scale.'},
+ {w:'on an industrial scale',ph:'/ɒn ən ɪnˈdʌstriəl skeɪl/',uz:'sanoat miqyosida, juda ko‘p miqdorda',d:'in very large amounts, using machines',ex:'The company produces bread on an industrial scale.'},
+ {w:'push the price down',ph:'/pʊʃ ðə praɪs daʊn/',uz:'narxni tushirmoq',d:'to make something cheaper',ex:'New technology pushed the price down.'},
+ {w:'increased competition',ph:'/ɪnˈkriːst ˌkɒmpəˈtɪʃn/',uz:'kuchaygan raqobat',d:'a situation in which more companies try to win the same customers',ex:'Increased competition led to better service.'}
+];
 const IDAYS={
   // 1:{t:'Listening 1 · Reading 1', video:'https://youtu.be/…', listening:{…}, reading:{…}},
   // 2:{t:'Writing Task 1', video:'https://youtu.be/…', writing:{…}},
@@ -1070,6 +1091,35 @@ Even with Nancy Johnson’s freezer, however, it was only possible to make small
     ['Tang Dynasty Chinese preferred chilled desserts made from milk to those made only of snow and ice.','NOT GIVEN'],
     ['The freezing temperature of most types of milk made it easy to create frozen dairy desserts.','FALSE'],
     ['Salt was commonly used as a flavouring in ice creams in the past.','NOT GIVEN']]}],
+   vocab:{title:'Matndagi 15 ta muhim ibora',words:RV1,x:[
+    {k:'match',t:'Ibora va tarjima (1)',n:'Match the phrases',i:'Inglizcha iborani bosing, keyin uning o‘zbekcha tarjimasini bosing.',items:RV1.slice(0,8)},
+    {k:'match',t:'Ibora va tarjima (2)',n:'Match the phrases',i:'Inglizcha iborani bosing, keyin uning o‘zbekcha tarjimasini bosing.',items:RV1.slice(8)},
+    {k:'blank',t:'Gapni to‘ldiring',n:'Phrases in context',i:'Har bir gapga ma’nosi mos iborani tanlang.',items:[
+     ["On hot days, customers prefer ___ such as ice cream to warm cakes.","chilled desserts",["main consumers","chilled desserts","freezing points"],"such as ice cream — misol keltirilgan: sovuq shirinliklar."],
+     ["People with a milk allergy must avoid ___ such as cheese and butter.","dairy products",["dairy products","chilled drinks","increased competition"],"cheese, butter — sutdan qilinadi: dairy products."],
+     ["There is ___ in exam results: some schools do very well and others do badly.","considerable variation",["tremendous popularity","an industrial scale","considerable variation"],"Natijalar bir-biridan ancha farq qiladi: considerable variation in …"],
+     ["Teenagers are the ___ of energy drinks; older people rarely buy them.","main consumers",["main consumers","social scale","dairy products"],"Eng ko‘p sotib oladigan odamlar = main consumers."],
+     ["At sea level, water turns into ice at its ___ of 0 degrees C.","freezing point",["social scale","freezing point","industrial scale"],"Suyuqlik muzga aylanadigan harorat = freezing point."],
+     ["The factory now makes shoes ___: more than 50,000 pairs a day.","on an industrial scale",["on the social scale","at freezing point","on an industrial scale"],"50,000 pairs a day — juda katta miqdor: on an industrial scale."],
+     ["Because of ___ from new airlines, the company had to improve its service.","increased competition",["increased competition","considerable variation","chilled desserts"],"Yangi kompaniyalar paydo bo‘lgan: raqobat kuchaygan."],
+     ["Football enjoys ___ all over the world.","tremendous popularity",["main consumers","tremendous popularity","freezing point"],"enjoy tremendous popularity = juda mashhur bo‘lmoq."]]},
+    {k:'blank',t:'Paraphrase: bir xil ma’no',n:'Find the synonym',i:'IELTS Reading’da savol matndagi fikrni boshqa so‘z bilan beradi. KATTA HARFLARDAGI qismga ma’nosi teng iborani tanlang.',items:[
+     ["Scientists want to know how life STARTED TO EXIST.","came into being",["proved difficult","came into being","pushed down"],"start to exist = come into being."],
+     ["The emperor had A STRONG LIKING FOR cold drinks.","a fondness for",["a variation in","a competition for","a fondness for"],"a strong liking for = a fondness for."],
+     ["The houses were BUILT FROM wood.","constructed of",["constructed of","insulated with","consumed by"],"built from = constructed of."],
+     ["Keeping the ice cold in summer TURNED OUT TO BE HARD.","proved difficult",["came into being","proved difficult","was constructed"],"turn out to be hard = prove difficult."],
+     ["The box was PROTECTED FROM HEAT USING straw.","insulated with",["constructed of","available to","insulated with"],"protected from heat using = insulated with."],
+     ["New machines MADE ice cream CHEAPER.","pushed the price down",["pushed the price down","increased the competition","moved up the social scale"],"make something cheaper = push the price down."],
+     ["Ice cream was eaten even by people from LOWER CLASSES.","lower down the social scale",["below the freezing point","lower down the social scale","on an industrial scale"],"lower classes = people lower down the social scale."]]},
+    {k:'blank',t:'Tushib qolgan so‘zni yozing',n:'Complete the phrase',i:'Har bir bo‘sh joyga iboradagi bitta so‘zni yozing.',r:"Iboralarni butunligicha yodlang: fondness for, constructed of, insulated with, on an industrial scale.",items:[
+     ["Nobody knows exactly when ice cream came into ___.","being",null,"come into being — paydo bo‘lmoq."],
+     ["She has a fondness ___ chocolate.","for",null,"fondness + for."],
+     ["The temple was constructed ___ white stone.","of",null,"constructed + of + material."],
+     ["The pipes are insulated ___ foam, so they do not freeze.","with",null,"insulated + with + material."],
+     ["Milk, cheese and yoghurt are ___ products.","dairy",null,"dairy products — sut mahsulotlari."],
+     ["Today phones are produced on an industrial ___.","scale",null,"on an industrial scale — sanoat miqyosida."],
+     ["Cheap imports pushed the price ___.","down",null,"push the price down — narxni tushirmoq."],
+     ["Learning to drive ___ difficult for him, but he passed in the end.","proved",null,"O‘tgan zamon (passed): prove → proved difficult."]]}]},
    /* one entry per question: [[words in the question, words in the passage, Uzbek], …], why */
    keywords:[
     [[['the advice of Hippocrates','warned his patients to avoid','maslahat / ogohlantirish'],['cold foods','chilled drinks, icy treats','sovuq taomlar, muzli shirinliklar'],['the majority … followed','nonetheless enjoyed tremendous popularity','ko‘pchilik amal qildi ↔ baribir juda mashhur edi (teskari)']],'Gippokrat ogohlantirgan, lekin muzli shirinliklar baribir juda mashhur bo‘lgan. Demak, ko‘pchilik unga quloq solmagan.'],
@@ -1128,6 +1178,8 @@ const IELTS=Array.from({length:30},(_,i)=>Object.assign({t:(i%2?'Writing':'Liste
 const iKinds=n=>n%2?['l','r']:['w'];
 const iKDone=(s,k)=>k==='v'?!!(s.v&&s.v.ex&&s.v.ex.length&&s.v.ex.every(Boolean)):!!(s[k]&&s[k].done);
 const vS=n=>{const s=ieltsS(n),x=IELTS[n-1].vocab.x.length;if(!s.v||s.v.ex.length!==x)s.v={ex:Array(x).fill(false),tried:Array(x).fill(false)};return s.v};
+/* phrases of the reading passage: own exercises under the reading test, saved in s.rv */
+const rvS=n=>{const s=ieltsS(n),x=IELTS[n-1].reading.vocab.x.length;if(!s.rv||s.rv.ex.length!==x)s.rv={ex:Array(x).fill(false),tried:Array(x).fill(false)};return s.rv};
 const ieltsS=n=>{S.ielts=S.ielts||{};return S.ielts[n]||(S.ielts[n]={})};
 const iParts=n=>{const u=IELTS[n-1]&&IELTS[n-1].video;return (Array.isArray(u)?u:[u]).filter(Boolean)};
 /* Reading lesson, shown under the listening one. Drive videos cannot report watch time, so they give no points. */
@@ -1179,11 +1231,11 @@ const unitS=n=>S.units[n]||(S.units[n]={ex:[false,false,false],tried:[false,fals
 const dayDone=n=>!!S.days[n]&&S.days[n].ex.every(Boolean);
 const unitDone=n=>!!S.units[n]&&S.units[n].ex.every(Boolean);
 function exCount(){let c=S.old||0;for(const k in S.days)c+=S.days[k].ex.filter(Boolean).length;for(const k in S.units)c+=S.units[k].ex.filter(Boolean).length;
- for(const k in S.ielts||{}){const v=S.ielts[k].v;if(v&&v.ex)c+=v.ex.filter(Boolean).length}return c+ieltsTests()}
+ for(const k in S.ielts||{}){for(const v of [S.ielts[k].v,S.ielts[k].rv])if(v&&v.ex)c+=v.ex.filter(Boolean).length}return c+ieltsTests()}
 const vidCount=()=>Object.values(S.days).filter(d=>d.video).length+Object.values(S.ielts||{}).filter(d=>d.video).length;
 const points=()=>(exCount()-ieltsTests())*CONFIG.pointsPerExercise+vidCount()*CONFIG.pointsPerVideo+ieltsPts();
 /* the same points, split by course: Grammar (days, Essential English Words, grammar videos) and IELTS (tests, Destination words, IELTS videos) */
-function iPoints(){let x=0,v=0;for(const k in S.ielts||{}){const s=S.ielts[k];if(s.v&&s.v.ex)x+=s.v.ex.filter(Boolean).length;if(s.video)v++}
+function iPoints(){let x=0,v=0;for(const k in S.ielts||{}){const s=S.ielts[k];for(const q of [s.v,s.rv])if(q&&q.ex)x+=q.ex.filter(Boolean).length;if(s.video)v++}
  return x*CONFIG.pointsPerExercise+v*CONFIG.pointsPerVideo+ieltsPts()}
 const gPoints=()=>points()-iPoints();
 const vParts=n=>{const u=((MEDIA[n]||{}).video)||((DAYS[n-1]||{}).video)||'';return (Array.isArray(u)?u:[u]).filter(Boolean)};
@@ -1260,7 +1312,7 @@ function grade(id){
  save();refresh();
 }
 function passUI(el,first){el.classList.add('done');el.querySelector('.badge').textContent='Bajarildi · +'+CONFIG.pointsPerExercise;if(!first)return;
- const m=el.dataset.ex.match(/^([dui])(\d+)/), all=m[1]==='d'?dayDone(+m[2]):m[1]==='u'?unitDone(+m[2]):iDayDone(+m[2]);
+ const m=el.dataset.ex.match(/^([dui])(\d+)/), all=/-r\d+$/.test(el.dataset.ex)?false:m[1]==='d'?dayDone(+m[2]):m[1]==='u'?unitDone(+m[2]):iDayDone(+m[2]);
  toast(all?`<b>${m[1]==='i'?'IELTS ':''}${m[2]}-${m[1]==='u'?'unit':'kun'}</b> to‘liq bajarildi! Barakalla! Jami: ${points()} ball`:`<b>+${CONFIG.pointsPerExercise}</b> ball! Jami: ${points()}`)}
 let pickL=null;
 function onMatch(b){
@@ -1277,6 +1329,8 @@ function onMatch(b){
    Picture for each word: [main, small]. To use your own photo instead, write the
    file path, e.g.  lift:'images/lift.jpg'  (put the file next to index.html). */
 const PICS={
+ /* Reading 1 phrases */
+ 'chilled desserts':['🍨','🧊'],'come into being':['🌱','✨'],'tremendous popularity':['🌟','👥'],'fondness for':['🥰','🍫'],'constructed of':['🧱','🏛️'],'insulated with':['🧣','🏠'],'dairy products':['🥛','🧀'],'prove difficult':['😓','🧩'],'freezing point':['🌡️','❄️'],'considerable variation':['📊','🎨'],'main consumers':['🛒','👨‍👩‍👧'],'the social scale':['🪜','👑'],'on an industrial scale':['🏭','📦'],'push the price down':['📉','💵'],'increased competition':['🏁','🏪'],
  anxious:['😰','📝'],awful:['🤢','🍲'],consist:['🍳','🍞'],desire:['😍','💭'],eager:['🤩','🎁'],household:['👨‍👩‍👧','🏠'],intent:['🎯','💡'],landscape:['🏞️','🌳'],lift:['🏋️','⬆️'],load:['🚚','📦'],
  lung:['🫁','💨'],motion:['👋','↔️'],pace:['🚶','⏱️'],polite:['🙏','😊'],possess:['🔑','🏡'],rapidly:['🚄','💨'],remark:['🗣️','💬'],seek:['🔎','👀'],shine:['🌟','🌙'],spill:['☕','💦'],
  library:['📚','🤓'],message:['📱','💬'],noise:['🔊','🙉'],offer:['🤲','☕'],prepare:['👩‍🍳','🥕'],quiet:['🤫','📖'],remember:['🧠','💡'],save:['🐷','💰'],share:['🍕','🤝'],travel:['✈️','🧳'],village:['🏡','🌾'],weather:['⛅','🌧️'],
@@ -1378,11 +1432,11 @@ document.addEventListener('click',e=>{
 });
 /* ---------- IELTS day: video + online tests, checked at once ---------- */
 const iTitle={l:'Listening',r:'Reading',w:'Writing',v:'Lug‘at'};
-function iVocabHTML(n,t){
- const st=i=>({done:()=>vS(n).ex[i],pass:()=>{vS(n).ex[i]=true},fail:()=>{vS(n).tried[i]=true}});
- return `${t.title?`<div class="sec"><h2>${esc(t.title)}</h2><span>${t.words.length} ta so‘z</span></div>`:''}${cardsHTML(t.words)}
+function iVocabHTML(n,t,g=vS,p=''){
+ const st=i=>({done:()=>g(n).ex[i],pass:()=>{g(n).ex[i]=true},fail:()=>{g(n).tried[i]=true}});
+ return `${t.title?`<div class="sec"><h2>${esc(t.title)}</h2><span>${t.words.length} ta ${p?'ibora':'so‘z'}</span></div>`:''}${cardsHTML(t.words)}
  <div class="sec"><h2>Mashqlar</h2><span>Hamma javob to‘g‘ri bo‘lgandagina ball beriladi</span></div>
- ${t.x.map((d,i)=>exHTML(`i${n}-${i}`,d,i,st(i))).join('')}`;
+ ${t.x.map((d,i)=>exHTML(`i${n}-${p}${i}`,d,i,st(i))).join('')}`;
 }
 const wc=t=>(String(t||'').trim().match(/\S+/g)||[]).length;
 function iqHTML(x,s,checked){
@@ -1467,7 +1521,7 @@ function iTestHTML(n,k){
  const result=checked?`<div class="ires"><b>${right}/${qs.length}</b> to‘g‘ri${s.first!=null?` · birinchi urinish: ${s.first}/${qs.length} (+${s.first*CONFIG.pointsPerAnswer} ball)`:''}</div>`:'';
  const foot=k==='r'?`<div class="ifoot"><span class="fb">${checked?'':`${Object.values(s.a||{}).filter(v=>v!=='').length}/${qs.length} javob berildi`}</span></div>`:`<div class="ifoot">${checked?`<button class="btn" data-iretry="${k}">Qayta ishlash</button>`:`<button class="btn dark" data-icheck="${k}">Tekshirish</button>`}<span class="fb">${checked?'':`${Object.values(s.a||{}).filter(v=>v!=='').length}/${qs.length} javob berildi`}</span></div>`;
  const qbox=`<div class="iqs">${result}${body}${checked&&t.key?akeyHTML(qs,s):''}${foot}</div>`;
- const hl=k!=='w'?`<button class="btn hlb" data-hl aria-pressed="${HL}" title="Matnni sichqoncha bilan belgilang">🖍 Belgilash</button><button class="btn" data-hlclear>Tozalash</button>`+(k==='r'?`<button class="btn dark" data-rfull>${fullTxt()}</button><button class="btn" data-night>${nightTxt()}</button>`:k==='l'?`<button class="btn dark" data-rfull>${fullTxt()}</button>`:''):'';
+ const hl=k!=='w'?`<button class="btn hlb" data-hl aria-pressed="${HL}" title="Matnni sichqoncha bilan belgilang">🖍 Belgilash</button><button class="btn" data-hlclear>Tozalash</button>`+(k==='r'?`<button class="btn dark" data-rfull>${fullTxt()}</button><button class="btn" data-night>${nightTxt()}</button>${t.vocab?'<button class="btn" data-rvgo>📚 So‘z mashqlari ↓</button>':''}`:k==='l'?`<button class="btn dark" data-rfull>${fullTxt()}</button>`:''):'';
  const head=`<div class="ihead"><div><div class="kind">${iTitle[k]}</div><h2>${esc(t.title||'')}</h2></div><div class="hlbar">${hl}${pdf}</div></div>`;
  if(k==='r')return `<section class="box itest rd">${head}${t.part?`<div class="pnote"><b>${esc(t.part)}</b><small>${esc(t.note||'')}</small></div>`:''}<div class="rsplit"><article class="passage">${PHL[n]||String(t.passage||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</article>${qbox}</div>${kwHTML(t,qs,checked)}${qbarHTML(k,qs,s,checked)}</section>`;
  return `<section class="box itest ls">${head}${media}${qbox}</section>`;
@@ -1490,7 +1544,7 @@ function vIDay(n){
   :ps.length?`${videosHTML(ps,n,s)}${ps.every(u=>/drive\.google\.com/.test(u))?'':`<p class="ptxt" id="vidP" style="font-weight:600;color:var(--ink);margin-top:12px">${vidTxt(s,ps.length)}</p>`}`:`<div class="vid"><span class="play">${ICON.play}</span><em>${n}-kun video darsi tez orada qo‘shiladi</em></div>`;
  return `<div class="dbar"><a href="#ielts" aria-label="Orqaga">‹</a><h1>IELTS ${n}-kun <span>· ${esc(d.t)}</span></h1></div>
  <div class="dtabs" style="grid-template-columns:repeat(${ks.length+1},minmax(0,1fr))" role="tablist">${tab('live',ICON.cam,'Jonli dars')}${ks.map(k=>tab(k,{w:ICON.pen,l:ICON.spk,r:ICON.doc,v:ICON.book}[k],iTitle[k])).join('')}</div>
- ${pane('live',live)}${ks.map(k=>pane(k,iTestHTML(n,k)+(k==='l'&&d.watch?watchHTML(n,d.watch):''))).join('')}
+ ${pane('live',live)}${ks.map(k=>pane(k,iTestHTML(n,k)+(k==='l'&&d.watch?watchHTML(n,d.watch):k==='r'&&d.reading&&d.reading.vocab?`<div class="rvoc">${iVocabHTML(n,d.reading.vocab,rvS,'r')}</div>`:''))).join('')}
  <div class="pager">${n>1?`<a class="btn" href="#ielts-${n-1}">← ${n-1}-kun</a>`:'<span></span>'}${n<30?`<a class="btn dark" href="#ielts-${n+1}">${n+1}-kun →</a>`:''}</div>`;
 }
 function iCheck(n,k){
@@ -1711,6 +1765,7 @@ const aplyOf=a=>a.closest('.aply');
 document.addEventListener('input',e=>{if(!e.target.classList.contains('aps'))return;const p=aplyOf(e.target),a=p.querySelector('audio');if(a.duration){a.currentTime=e.target.value/1000*a.duration}},true);
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rvgo!=null){rFull(false);setTimeout(()=>document.querySelector('.rvoc')?.scrollIntoView({block:'start'}),60);return}
  if(b.dataset.rfull!=null){rFull(!RFULL);return}
  if(b.dataset.qgo){const q=b.closest('.itest').querySelector(`.iqs [data-q="${b.dataset.qgo}"]`);if(q){q.scrollIntoView({block:'center',behavior:'smooth'});q.classList.add('flash');setTimeout(()=>q.classList.remove('flash'),1400)}return}
  if(b.id==='themeBtn'||b.dataset.night!=null){const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;S.theme=dark?'light':'dark';save();shell();return}
