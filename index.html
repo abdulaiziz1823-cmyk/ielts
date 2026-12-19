@@ -1436,7 +1436,7 @@ function iVocabHTML(n,t,g=vS,p=''){
  const st=i=>({done:()=>g(n).ex[i],pass:()=>{g(n).ex[i]=true},fail:()=>{g(n).tried[i]=true}});
  return `${t.title?`<div class="sec"><h2>${esc(t.title)}</h2><span>${t.words.length} ta ${p?'ibora':'so‘z'}</span></div>`:''}${cardsHTML(t.words)}
  <div class="sec"><h2>Mashqlar</h2><span>Hamma javob to‘g‘ri bo‘lgandagina ball beriladi</span></div>
- ${t.x.map((d,i)=>exHTML(`i${n}-${p}${i}`,d,i,st(i))).join('')}`;
+ ${t.x.map((d,i)=>exHTML(`i${n}-${p}${i}`,d.k==='blank'?{...d,items:d.items.map(q=>q[2]?[q[0],q[1],shuffle(q[2]),q[3]]:q)}:d,i,st(i))).join('')}`;
 }
 const wc=t=>(String(t||'').trim().match(/\S+/g)||[]).length;
 function iqHTML(x,s,checked){
