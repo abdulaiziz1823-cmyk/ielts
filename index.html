@@ -191,7 +191,9 @@ mark.hl{background:#ffd9a8;color:#1d1200;border-radius:4px;padding:1px 2px;curso
 @media(max-width:600px){.rd .ihead{flex-direction:column}.rd .hlbar{gap:6px}.rd .hlbar .btn{padding:8px 13px;min-height:42px;font-size:15px}.kwr{grid-template-columns:1fr 1fr}.kwr>:nth-child(3){grid-column:1/-1;color:var(--mute)}.kwr.h>:nth-child(3){display:none}.qbar{padding:8px 10px;gap:8px}.qnav{gap:4px}.qnav button{width:30px;height:32px}.qbar .btn{padding-left:14px;padding-right:14px}}
 /* reading in full screen: passage and questions scroll separately, Submit bar stays at the bottom */
 body.rfull{overflow:hidden}
-.rvoc{scroll-margin-top:90px;margin-top:34px}
+.rvoc{scroll-margin-top:90px;margin-top:34px}.rvoc+.itest{margin-top:40px}.itest.rd{scroll-margin-top:90px}
+/* two reading tests on one page: full screen shows only the one that was opened */
+body.rfull[data-fk="r"] .itest.rd[data-ik="r2"],body.rfull[data-fk="r2"] .itest.rd[data-ik="r"]{display:none}
 /* card without a picture: keep the translation clear of the sound button */
 .fz>strong:first-child{margin-top:52px}
 body.rfull .itest.rd{position:fixed;inset:0;z-index:40;margin:0;border-radius:0;border:0;padding:14px 22px;display:flex;flex-direction:column;background:var(--bg);height:100dvh;max-width:none;overflow:hidden}
@@ -465,7 +467,7 @@ function progress(){
  for(let n=1;n<=DAYS.length;n++)one(n+'-kun',S.days[n],DAYS[n-1].x.length,Math.max(1,vParts(n).length));
  for(const k of Object.keys(S.units).sort((a,b)=>a-b))one('Unit '+k,S.units[k],3);
  for(const n of Object.keys(S.ielts||{}).sort((a,b)=>a-b)){const s=S.ielts[n],bits=[];
-  for(const k of ['l','r'])if(s[k]&&s[k].done){const t=iTest(+n,k);bits.push(`${k==='l'?'L':'R'} ${s[k].first}/${t?iQs(t).length:'?'}`)}
+  for(const k of ['l','r','r2'])if(s[k]&&s[k].done){const t=iTest(+n,k);bits.push(`${k.toUpperCase()} ${s[k].first}/${t?iQs(t).length:'?'}`)}
   if(s.w&&s.w.done)bits.push(`W ✓ ${wc(s.w.text)} so‘z`);
   if(s.v&&s.v.ex&&(s.v.ex.some(Boolean)||s.v.tried.some(Boolean)))bits.push(`lug‘at ${s.v.ex.filter(Boolean).length}/${s.v.ex.length}`);if(s.rv&&s.rv.ex&&(s.rv.ex.some(Boolean)||s.rv.tried.some(Boolean)))bits.push(`R so‘zlar ${s.rv.ex.filter(Boolean).length}/${s.rv.ex.length}`);if(s.video)bits.push('video ✓');
   if(bits.length)days.push(`IELTS ${n}-kun: ${bits.join(', ')}`)}
@@ -1130,6 +1132,36 @@ Even with Nancy Johnson’s freezer, however, it was only possible to make small
     [[['chilled desserts made from milk','a cold, creamy concoction of buffalo milk','sutli sovuq shirinlik'],['preferred … to …','—','afzal ko‘rmoq (matnda yo‘q)']],'Xitoyliklar sutli shirinlik tayyorlagani aytilgan, lekin uni boshqasidan afzal ko‘rgani haqida gap yo‘q.'],
     [[['freezing temperature','freezes at between …','muzlash harorati'],['made it easy','proved difficult to freeze','oson ↔ qiyin (teskari)'],['frozen dairy desserts','desserts made with cold dairy products','sutli muzlatilgan shirinliklar']],'Sut suvdan pastroq haroratda muzlaydi, shuning uchun uni muzlatish qiyin bo‘lgan.'],
     [[['salt','salt is added to snow or ice','tuz'],['flavouring','ingredients: rose petals, caramel, ginger, lemon …','ta’m beruvchi qo‘shimcha']],'Tuz sutni muzlatish uchun qor yoki muzga qo‘shilgan. Uning ta’m uchun ishlatilgan-ishlatilmagani aytilmagan.']]},
+  reading2:{title:'Coral Reefs',part:'Reading Passage 2',note:'You should spend about 10 minutes on Questions 1–6, which are based on Reading Passage 2 below.',key:true,
+   passage:`Coral reefs are underwater structures made from calcium carbonate secreted by corals. Coral reefs are colonies of tiny living animals found in marine waters that contain few nutrients. Most coral reefs are built from stony corals, which in turn consist of polyps that cluster in groups.
+
+A  Coral reefs are estimated to cover 284,300 km², just under 0.1% of the oceans’ surface area, about half the area of France. The Indo-Pacific region accounts for 91.9% of this total area. Southeast Asia accounts for 32.3% of that figure, while the Pacific including Australia accounts for 40.8%. Atlantic and Caribbean coral reefs account for 7.6%. Yet often called “rainforests of the sea”, coral reefs form some of the most diverse ecosystems on Earth. They provide a home for 25% of all marine species, including fish, mollusks, worms, crustaceans, echinoderms, sponges, tunicates and other cnidarians. Paradoxically, coral reefs flourish even though they are surrounded by ocean waters that provide few nutrients. They are most commonly found at shallow depths in tropical waters, but deep water and cold water corals also exist on smaller scales in other areas. Although corals exist both in temperate and tropical waters, shallow-water reefs form only in a zone extending from 30°N to 30°S of the equator. Deepwater coral can exist at greater depths and colder temperatures at much higher latitudes, as far north as Norway. Coral reefs are rare along the American and African west coasts. This is due primarily to upwelling and strong cold coastal currents that reduce water temperatures in these areas (respectively the Peru, Benguela and Canary streams). Corals are seldom found along the coastline of South Asia from the eastern tip of India (Madras) to the Bangladesh and Myanmar borders. They are also rare along the coast around northeastern South America and Bangladesh due to the freshwater released from the Amazon and Ganges Rivers, respectively.
+
+B  Coral reefs deliver ecosystem services to tourism, fisheries and coastline protection. The global economic value of coral reefs has been estimated at as much as $US375 billion per year. Coral reefs protect shorelines by absorbing wave energy, and many small islands would not exist without their reef to protect them.
+
+C  The value of reefs in biodiverse regions can be even higher. In parts of Indonesia and the Caribbean where tourism is the main use, reefs are estimated to be worth US$1 million per square kilometer, based on the cost of maintaining sandy beaches and the value of attracting snorkelers and scuba divers. Meanwhile, a recent study of the Great Barrier Reef in Australia found that the reef is worth more to the country as an intact ecosystem than an extractive reserve for fishing. Each year more than 1.8 million tourists visit the reef, spending an estimated AU$4.3 billion (Australian dollars) on reef-related industries from diving to boat rental to posh island resort stays. In the Caribbean, says UNEP, the net annual benefits from diver tourism were US$2 billion in 2000 with US$625 million spent directly on diving on reefs. Further, reef tourism is an important source of employment, especially for some of the world’s poorest people. UNEP says that of the estimated 30 million small-scale fishers in the developing world, most are dependent to a greater or lesser extent on coral reefs. In the Philippines, for example, more than one million small-scale fishers depend directly on coral reefs for their livelihoods. The report estimates that reef fisheries were worth between $15,000 and $150,000 per square kilometer a year, while fish caught for aquariums were worth $500 a kilogram against $6 for fish caught as food. The aquarium fish export industry supports around 50,000 people and generates some US$5.5 million a year in Sri Lanka alone.
+
+D  Unfortunately, coral reefs are dying around the world. In particular, coral mining, agricultural and urban runoff, pollution (organic and inorganic), disease, and the digging of canals and access into islands and bays are localized threats to coral ecosystems. Broader threats are sea temperature rise, sea-level rise and pH changes from ocean acidification, all associated with greenhouse gas emissions. Some current fishing practices are destructive and unsustainable. These include cyanide fishing, overfishing and blast fishing. Although cyanide fishing supplies live reef fish for the tropical aquarium market, most fish caught using this method are sold in restaurants, primarily in Asia, where live fish are prized for their freshness. To catch fish with cyanide, fishers dive down to the reef and squirt cyanide in coral crevices and on the fast-moving fish, to stun the fish making them easy to catch. Overfishing is another leading cause for coral reef degradation. Often, too many fish are taken from one reef to sustain a population in that area. Poor fishing practices, such as banging on the reef with sticks (muro-ami), destroy coral formations that normally function as fish habitat. In some instances, people fish with explosives (blast fishing), which blast apart the surrounding coral.
+
+E  Tourist resorts that empty their sewage directly into the water surrounding coral reefs contribute to coral reef degradation. Wastes kept in poorly maintained septic tanks can also leak into surrounding groundwater, eventually seeping out to the reefs. Careless boating, diving, snorkeling and fishing can also damage coral reefs. Whenever people grab, kick, and walk on, or stir up sediment in the reefs, they contribute to coral reef destruction. Corals are also harmed or killed when people drop anchors on them or when people collect coral.
+
+F  To find answers for these problems, scientists and researchers study the various factors that impact reefs. The list includes the ocean’s role as a carbon dioxide sink, atmospheric changes, ultraviolet light, ocean acidification, viruses, impacts of dust storms carrying agents to far-flung reefs, pollutants, algal blooms and others. Reefs are threatened well beyond coastal areas. General estimates show approximately 10% of the world’s coral reefs are dead. About 60% of the world’s reefs are at risk due to destructive, human-related activities. The threat to the health of reefs is particularly strong in Southeast Asia, where 80% of reefs are endangered.
+
+G  In Australia, the Great Barrier Reef is protected by the Great Barrier Reef Marine Park Authority and is the subject of much legislation, including a biodiversity action plan. Inhabitants of Ahus Island, Manus Province, Papua New Guinea, have followed a generations-old practice of restricting fishing in six areas of their reef lagoon. Their cultural traditions allow line fishing, but not net or spearfishing. The result is both the biomass and individual fish sizes are significantly larger in these areas than in places where fishing is unrestricted.`,
+   groups:[{h:'Questions 1–6',i:'Do the following statements agree with the information given in Reading Passage 2? Choose TRUE if the statement is true, FALSE if the statement is false, NOT GIVEN if the information is not given in the passage.',kind:'tfng',q:[
+    ['Coral reefs provide habitat to a variety of marine life.','TRUE'],
+    ['Coral reef distributes around the ocean disproportionally.','TRUE'],
+    ['Coral reef is increasingly important for scientific purpose.','NOT GIVEN'],
+    ['Coral reefs are greatly exchanged among and exported to other countries.','NOT GIVEN'],
+    ['Reef tourism is of economic essence generally for some poor people.','TRUE'],
+    ['As with other fishing business, coral fishery is not suitable to women and children.','NOT GIVEN']]}],
+   keywords:[
+    [[['provide habitat','provide a home','yashash joyi bo‘lmoq'],['a variety of','the most diverse / 25% of all','turli-tuman'],['marine life','marine species','dengiz jonzotlari']],'A paragraf: riflar barcha dengiz turlarining 25 foiziga uy bo‘ladi — baliqlar, qurtlar, qisqichbaqasimonlar va boshqalar.'],
+    [[['distributes around the ocean','accounts for … of this total area','okeanda tarqalgan'],['disproportionally','91.9% ↔ 7.6%','notekis, teng emas']],'A paragraf: riflarning 91,9 foizi Hind-Tinch okeani mintaqasida, Atlantika va Karibda esa atigi 7,6 foiz. Demak, ular notekis tarqalgan.'],
+    [[['scientific purpose','scientists and researchers study','ilmiy maqsad'],['increasingly important','—','tobora muhim (matnda yo‘q)']],'F paragrafda olimlar riflarga ta’sir qiluvchi omillarni o‘rganishi aytilgan, lekin riflarning fan uchun ahamiyati ortib borayotgani haqida gap yo‘q.'],
+    [[['exported to other countries','the aquarium fish export industry','boshqa davlatlarga eksport qilish'],['coral reefs','aquarium fish','marjon riflari ↔ akvarium baliqlari (boshqa narsa)']],'C paragrafda akvarium baliqlari eksporti haqida aytilgan. Riflarning o‘zi davlatlar o‘rtasida sotilishi haqida ma’lumot yo‘q. Bu savol tuzog‘i!'],
+    [[['of economic essence','an important source of employment','iqtisodiy jihatdan muhim ↔ muhim ish manbai'],['some poor people','some of the world’s poorest people','ba’zi kambag‘al odamlar']],'C paragraf: rif turizmi, ayniqsa dunyoning eng kambag‘al odamlarining bir qismi uchun, muhim ish manbai.'],
+    [[['fishing business','reef fisheries / small-scale fishers','baliqchilik'],['women and children','—','ayollar va bolalar (matnda yo‘q)']],'Matnda baliqchilar haqida gap bor, lekin ayollar va bolalar umuman tilga olinmagan.']]},
   vocab:{title:'Vocabulary · Thinking and believing',words:IV1,x:[
    {k:'match',t:'So‘z va tarjima (1)',n:'Match the words',items:IV1.slice(0,12)},
    {k:'match',t:'So‘z va tarjima (2)',n:'Match the words',items:IV1.slice(12)},
@@ -1185,7 +1217,7 @@ const iParts=n=>{const u=IELTS[n-1]&&IELTS[n-1].video;return (Array.isArray(u)?u
 /* Reading lesson, shown under the listening one. Drive videos cannot report watch time, so they give no points. */
 const iRParts=n=>{const u=IELTS[n-1]&&IELTS[n-1].rvideo;return (Array.isArray(u)?u:[u]).filter(Boolean)};
 const allDrive=a=>a.every(u=>/drive\.google\.com/.test(u));
-const iTest=(n,k)=>{const d=IELTS[n-1]||{};return k==='l'?d.listening:k==='r'?d.reading:k==='v'?d.vocab:d.writing};
+const iTest=(n,k)=>{const d=IELTS[n-1]||{};return k==='l'?d.listening:k==='r'?d.reading:k==='r2'?d.reading2:k==='v'?d.vocab:d.writing};
 /* every question of a test, numbered in order: {n, kind, q} */
 const iQs=t=>{let c=0;return (t.groups||[]).flatMap(g=>g.q.map(q=>({n:++c,g,q})))};
 const iAns=x=>x.g.kind==='mcq'?x.q[2]:x.q[1];
@@ -1194,9 +1226,9 @@ const iRight=(x,v)=>{if(v==null||v==='')return false;const a=iAns(x);
 const iDayDone=n=>{const d=IELTS[n-1];if(!d)return false;const s=(S.ielts||{})[n]||{};
  const ks=iKinds(n).filter(k=>iTest(n,k));return ks.length>0&&ks.every(k=>iKDone(s,k))};
 function ieltsPts(){let p=0;for(const n in S.ielts||{}){const s=S.ielts[n];
- for(const k of ['l','r'])if(s[k]&&s[k].first!=null)p+=s[k].first*CONFIG.pointsPerAnswer;
+ for(const k of ['l','r','r2'])if(s[k]&&s[k].first!=null)p+=s[k].first*CONFIG.pointsPerAnswer;
  if(s.w&&s.w.done)p+=CONFIG.pointsPerWriting}return p}
-const ieltsTests=()=>{let c=0;for(const n in S.ielts||{})for(const k of ['l','r','w'])if(S.ielts[n][k]&&S.ielts[n][k].done)c++;return c};
+const ieltsTests=()=>{let c=0;for(const n in S.ielts||{})for(const k of ['l','r','r2','w'])if(S.ielts[n][k]&&S.ielts[n][k].done)c++;return c};
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -1431,7 +1463,8 @@ document.addEventListener('click',e=>{
  const c=t.closest('.wcard');if(c)c.classList.toggle('on');
 });
 /* ---------- IELTS day: video + online tests, checked at once ---------- */
-const iTitle={l:'Listening',r:'Reading',w:'Writing',v:'Lug‘at'};
+const ikOf=el=>el.closest('[data-ik]')?.dataset.ik||el.closest('.pane').dataset.pane;
+const iTitle={l:'Listening',r:'Reading',r2:'Reading 2',w:'Writing',v:'Lug‘at'};
 function iVocabHTML(n,t,g=vS,p=''){
  const st=i=>({done:()=>g(n).ex[i],pass:()=>{g(n).ex[i]=true},fail:()=>{g(n).tried[i]=true}});
  return `${t.title?`<div class="sec"><h2>${esc(t.title)}</h2><span>${t.words.length} ta ${p?'ibora':'so‘z'}</span></div>`:''}${cardsHTML(t.words)}
@@ -1489,7 +1522,7 @@ let RFULL=false,RKEEP=false;
 const fullTxt=()=>RFULL?'✕ Chiqish':'⛶ To‘liq ekran';
 function rFull(on){if(on===RFULL)return;RFULL=on;document.body.classList.toggle('rfull',on);document.querySelectorAll('[data-rfull]').forEach(x=>x.textContent=fullTxt());
  try{const el=document.documentElement;if(on&&el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
- if(!on)document.querySelector('.pane:not([hidden]) .itest')?.scrollIntoView({block:'start'})}
+ if(!on)(document.querySelector(`.pane:not([hidden]) [data-ik="${document.body.dataset.fk}"]`)||document.querySelector('.pane:not([hidden]) .itest'))?.scrollIntoView({block:'start'})}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&RFULL&&!RKEEP)rFull(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&RFULL)rFull(false)});
 window.addEventListener('hashchange',()=>rFull(false));
@@ -1504,7 +1537,9 @@ function kwHTML(t,qs,checked){
   return `<div class="kwq"><h4><span class="qn">${x.n}</span><span>${esc(x.q[0])}</span></h4><div><div class="kwr h"><span>Savolda</span><span>Matnda</span><span>Ma’nosi</span></div>${k[0].map(([a,b,u])=>`<div class="kwr"><b>${esc(a)}</b><span>${esc(b)}</span><span>${esc(u)}</span></div>`).join('')}</div><p><b>${esc(iAns(x))}</b> — ${esc(k[1])}</p></div>`}).join('')}</div></details>`}
 function qbarHTML(k,qs,s,checked){
  return `<div class="qbar"><div class="qnav">${qs.map(x=>{const v=(s.a||{})[x.n];return `<button data-qgo="${x.n}" class="${checked?(iRight(x,v)?'ok':'bad'):v?'on':''}" aria-label="${x.n}-savolga o‘tish">${x.n}</button>`}).join('')}</div>${checked?`<button class="btn" data-iretry="${k}">Qayta ishlash</button>`:`<button class="btn dark" data-icheck="${k}">Submit test →</button>`}</div>`}
-const keepHL=()=>{const p=document.querySelector('.passage'),m=location.hash.match(/^#ielts-(\d+)$/);if(p&&m)PHL[+m[1]]=p.innerHTML};
+const keepHL=()=>{const m=location.hash.match(/^#ielts-(\d+)$/);if(m)document.querySelectorAll('.itest.rd').forEach(x=>{PHL[m[1]+x.dataset.ik]=x.querySelector('.passage').innerHTML})};
+/* redraw the page but leave this test where it is on the screen */
+const redrawAt=k=>{const q=()=>document.querySelector(`[data-ik="${k}"]`),a=q(),y=window.scrollY,t=a&&a.getBoundingClientRect().top;render();window.scrollTo(0,y);const b=q();if(a&&b)window.scrollBy(0,b.getBoundingClientRect().top-t)};
 function iTestHTML(n,k){
  const t=iTest(n,k), s=ieltsS(n)[k]||{}, checked=!!s.checked;
  if(!t)return `<div class="box"><h2>${iTitle[k]} tez orada</h2><p style="color:var(--mute);margin:0">Test qo‘shilgach shu yerda ko‘rinadi.</p></div>`;
@@ -1519,11 +1554,11 @@ function iTestHTML(n,k){
   :t.player?aplyHTML(t.audio,t.player):`<audio class="iaud" controls preload="metadata" src="${esc(t.audio)}"></audio>`;
  const pdf=t.pdf?`<a class="btn" href="${esc(t.pdf)}" target="_blank" rel="noopener">PDF ↗</a>`:'';
  const result=checked?`<div class="ires"><b>${right}/${qs.length}</b> to‘g‘ri${s.first!=null?` · birinchi urinish: ${s.first}/${qs.length} (+${s.first*CONFIG.pointsPerAnswer} ball)`:''}</div>`:'';
- const foot=k==='r'?`<div class="ifoot"><span class="fb">${checked?'':`${Object.values(s.a||{}).filter(v=>v!=='').length}/${qs.length} javob berildi`}</span></div>`:`<div class="ifoot">${checked?`<button class="btn" data-iretry="${k}">Qayta ishlash</button>`:`<button class="btn dark" data-icheck="${k}">Tekshirish</button>`}<span class="fb">${checked?'':`${Object.values(s.a||{}).filter(v=>v!=='').length}/${qs.length} javob berildi`}</span></div>`;
+ const foot=k[0]==='r'?`<div class="ifoot"><span class="fb">${checked?'':`${Object.values(s.a||{}).filter(v=>v!=='').length}/${qs.length} javob berildi`}</span></div>`:`<div class="ifoot">${checked?`<button class="btn" data-iretry="${k}">Qayta ishlash</button>`:`<button class="btn dark" data-icheck="${k}">Tekshirish</button>`}<span class="fb">${checked?'':`${Object.values(s.a||{}).filter(v=>v!=='').length}/${qs.length} javob berildi`}</span></div>`;
  const qbox=`<div class="iqs">${result}${body}${checked&&t.key?akeyHTML(qs,s):''}${foot}</div>`;
- const hl=k!=='w'?`<button class="btn hlb" data-hl aria-pressed="${HL}" title="Matnni sichqoncha bilan belgilang">🖍 Belgilash</button><button class="btn" data-hlclear>Tozalash</button>`+(k==='r'?`<button class="btn dark" data-rfull>${fullTxt()}</button><button class="btn" data-night>${nightTxt()}</button>${t.vocab?'<button class="btn" data-rvgo>📚 So‘z mashqlari ↓</button>':''}`:k==='l'?`<button class="btn dark" data-rfull>${fullTxt()}</button>`:''):'';
+ const hl=k!=='w'?`<button class="btn hlb" data-hl aria-pressed="${HL}" title="Matnni sichqoncha bilan belgilang">🖍 Belgilash</button><button class="btn" data-hlclear>Tozalash</button>`+(k[0]==='r'?`<button class="btn dark" data-rfull>${fullTxt()}</button><button class="btn" data-night>${nightTxt()}</button>${t.vocab?'<button class="btn" data-rvgo>📚 So‘z mashqlari ↓</button>':''}${k==='r'&&iTest(n,'r2')?'<button class="btn" data-r2go>📖 Reading 2 ↓</button>':''}`:k==='l'?`<button class="btn dark" data-rfull>${fullTxt()}</button>`:''):'';
  const head=`<div class="ihead"><div><div class="kind">${iTitle[k]}</div><h2>${esc(t.title||'')}</h2></div><div class="hlbar">${hl}${pdf}</div></div>`;
- if(k==='r')return `<section class="box itest rd">${head}${t.part?`<div class="pnote"><b>${esc(t.part)}</b><small>${esc(t.note||'')}</small></div>`:''}<div class="rsplit"><article class="passage">${PHL[n]||String(t.passage||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</article>${qbox}</div>${kwHTML(t,qs,checked)}${qbarHTML(k,qs,s,checked)}</section>`;
+ if(k[0]==='r')return `<section class="box itest rd" data-ik="${k}">${head}${t.part?`<div class="pnote"><b>${esc(t.part)}</b><small>${esc(t.note||'')}</small></div>`:''}<div class="rsplit"><article class="passage">${PHL[n+k]||String(t.passage||'').split(/\n\s*\n/).map(p=>`<p>${esc(p).replace(/^([A-K])  /,'<b>$1</b>&ensp;')}</p>`).join('')}</article>${qbox}</div>${kwHTML(t,qs,checked)}${qbarHTML(k,qs,s,checked)}</section>`;
  return `<section class="box itest ls">${head}${media}${qbox}</section>`;
 }
 function iWriteHTML(n,t,s){
@@ -1544,14 +1579,14 @@ function vIDay(n){
   :ps.length?`${videosHTML(ps,n,s)}${ps.every(u=>/drive\.google\.com/.test(u))?'':`<p class="ptxt" id="vidP" style="font-weight:600;color:var(--ink);margin-top:12px">${vidTxt(s,ps.length)}</p>`}`:`<div class="vid"><span class="play">${ICON.play}</span><em>${n}-kun video darsi tez orada qo‘shiladi</em></div>`;
  return `<div class="dbar"><a href="#ielts" aria-label="Orqaga">‹</a><h1>IELTS ${n}-kun <span>· ${esc(d.t)}</span></h1></div>
  <div class="dtabs" style="grid-template-columns:repeat(${ks.length+1},minmax(0,1fr))" role="tablist">${tab('live',ICON.cam,'Jonli dars')}${ks.map(k=>tab(k,{w:ICON.pen,l:ICON.spk,r:ICON.doc,v:ICON.book}[k],iTitle[k])).join('')}</div>
- ${pane('live',live)}${ks.map(k=>pane(k,iTestHTML(n,k)+(k==='l'&&d.watch?watchHTML(n,d.watch):k==='r'&&d.reading&&d.reading.vocab?`<div class="rvoc">${iVocabHTML(n,d.reading.vocab,rvS,'r')}</div>`:''))).join('')}
+ ${pane('live',live)}${ks.map(k=>pane(k,iTestHTML(n,k)+(k==='l'&&d.watch?watchHTML(n,d.watch):k==='r'&&d.reading&&d.reading.vocab?`<div class="rvoc">${iVocabHTML(n,d.reading.vocab,rvS,'r')}</div>`:'')+(k==='r'&&d.reading2?iTestHTML(n,'r2'):''))).join('')}
  <div class="pager">${n>1?`<a class="btn" href="#ielts-${n-1}">← ${n-1}-kun</a>`:'<span></span>'}${n<30?`<a class="btn dark" href="#ielts-${n+1}">${n+1}-kun →</a>`:''}</div>`;
 }
 function iCheck(n,k){
  const t=iTest(n,k), s=ieltsS(n)[k]||(ieltsS(n)[k]={a:{}}), qs=iQs(t);
  const right=qs.filter(x=>iRight(x,(s.a||{})[x.n])).length;
  keepHL();s.checked=true;s.done=true;const first=s.first==null;if(first)s.first=right;save();
- const y=window.scrollY;render();window.scrollTo(0,y);if(RFULL)document.querySelector('.pane:not([hidden]) .ires')?.scrollIntoView({block:'start'});
+ redrawAt(k);if(RFULL)document.querySelector(`.pane:not([hidden]) ${k[0]==='r'?`[data-ik="${k}"] `:''}.ires`)?.scrollIntoView({block:'start'});
  toast(first?`${iTitle[k]}: <b>${right}/${qs.length}</b> to‘g‘ri · +${right*CONFIG.pointsPerAnswer} ball`:`${iTitle[k]}: <b>${right}/${qs.length}</b> to‘g‘ri (mashq uchun)`);
 }
 /* Which lesson's video is on screen: a grammar day (#day-n) or an IELTS day (#ielts-n). */
@@ -1740,7 +1775,7 @@ let HL=true;
 document.addEventListener('click',e=>{
  const pb=e.target.closest('.apb');if(pb){const a=pb.parentElement.querySelector('audio');if(a.paused){document.querySelectorAll('audio,video').forEach(m=>{if(m!==a)m.pause()});a.play().catch(()=>toast('Audio ochilmadi'))}else a.pause();return}
  const hb=e.target.closest('[data-hl]');if(hb){HL=!HL;document.querySelectorAll('[data-hl]').forEach(x=>x.setAttribute('aria-pressed',String(HL)));return}
- if(e.target.closest('[data-hlclear]')){document.querySelectorAll('mark.hl').forEach(unmark);return}
+ if(e.target.closest('[data-hlclear]')){e.target.closest('.itest').querySelectorAll('mark.hl').forEach(unmark);return}
  const mk=e.target.closest('mark.hl');if(mk&&HL){unmark(mk);return}
 },true);
 function unmark(m){const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()}
@@ -1766,7 +1801,8 @@ document.addEventListener('input',e=>{if(!e.target.classList.contains('aps'))ret
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.rvgo!=null){rFull(false);setTimeout(()=>document.querySelector('.rvoc')?.scrollIntoView({block:'start'}),60);return}
- if(b.dataset.rfull!=null){rFull(!RFULL);return}
+ if(b.dataset.r2go!=null){rFull(false);setTimeout(()=>document.querySelector('[data-ik="r2"]')?.scrollIntoView({block:'start'}),60);return}
+ if(b.dataset.rfull!=null){if(!RFULL)document.body.dataset.fk=ikOf(b);rFull(!RFULL);return}
  if(b.dataset.qgo){const q=b.closest('.itest').querySelector(`.iqs [data-q="${b.dataset.qgo}"]`);if(q){q.scrollIntoView({block:'center',behavior:'smooth'});q.classList.add('flash');setTimeout(()=>q.classList.remove('flash'),1400)}return}
  if(b.id==='themeBtn'||b.dataset.night!=null){const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;S.theme=dark?'light':'dark';save();shell();return}
  if(b.id==='meBtn'){nameModal(false);return}
@@ -1783,11 +1819,11 @@ document.addEventListener('click',e=>{
  if(b.classList.contains('chk')){grade(b.dataset.ex);return}
  /* IELTS tests */
  const im=location.hash.match(/^#ielts-(\d+)$/), inn=im?+im[1]:0;
- if(b.classList.contains('io')){const k=b.closest('.pane').dataset.pane,s=ieltsS(inn)[k]||(ieltsS(inn)[k]={a:{}});s.a=s.a||{};s.a[b.dataset.q]=b.dataset.v;
+ if(b.classList.contains('io')){const k=ikOf(b),s=ieltsS(inn)[k]||(ieltsS(inn)[k]={a:{}});s.a=s.a||{};s.a[b.dataset.q]=b.dataset.v;
    b.parentElement.querySelectorAll('.io').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));save();iCount(k);return}
  if(b.dataset.icheck){const k=b.dataset.icheck,t=iTest(inn,k),s=ieltsS(inn)[k]||{},left=iQs(t).length-Object.values(s.a||{}).filter(v=>v!=='').length;
    if(left){RKEEP=true;const go=confirm(`${left} ta savolga javob berilmagan. Baribir tekshiraymi?`);setTimeout(()=>{RKEEP=false},800);if(!go)return}iCheck(inn,k);return}
- if(b.dataset.iretry){const k=b.dataset.iretry,s=ieltsS(inn)[k];keepHL();s.a={};s.checked=false;save();const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if(b.dataset.iretry){const k=b.dataset.iretry,s=ieltsS(inn)[k];keepHL();s.a={};s.checked=false;save();redrawAt(k);return}
  if(b.dataset.iwrite){const t=iTest(inn,'w'),s=ieltsS(inn).w||(ieltsS(inn).w={}),min=t.minWords||150;s.text=$('#wText').value;
    if(wc(s.text)<min){save();toast(`Kamida <b>${min}</b> so‘z yozing (hozir ${wc(s.text)})`);return}
    s.done=true;save();render();toast(`Writing topshirildi! <b>+${CONFIG.pointsPerWriting}</b> ball. Jami: ${points()}`);return}
@@ -1798,10 +1834,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{const it=e.target.closest('.it');if(it)it.classList.remove('ok','bad');
  const im=location.hash.match(/^#ielts-(\d+)$/);if(!im)return;const n=+im[1];
- if(e.target.classList.contains('ig')){const k=e.target.closest('.pane').dataset.pane,s=ieltsS(n)[k]||(ieltsS(n)[k]={a:{}});s.a=s.a||{};s.a[e.target.dataset.q]=e.target.value.trim();Store.save(S);iCount(k)}
+ if(e.target.classList.contains('ig')){const k=ikOf(e.target),s=ieltsS(n)[k]||(ieltsS(n)[k]={a:{}});s.a=s.a||{};s.a[e.target.dataset.q]=e.target.value.trim();Store.save(S);iCount(k)}
  if(e.target.id==='wText'){const s=ieltsS(n).w||(ieltsS(n).w={});s.text=e.target.value;Store.save(S);const t=iTest(n,'w');$('#wCount').textContent=`${wc(s.text)} so‘z · kamida ${t.minWords||150}`}});
-function iCount(k){{const m=location.hash.match(/^#ielts-(\d+)$/),a=m&&(ieltsS(+m[1])[k]||{}).a||{};document.querySelectorAll(`.pane[data-pane="${k}"] .qnav button`).forEach(x=>x.classList.toggle('on',!!a[x.dataset.qgo]))}
- const m=location.hash.match(/^#ielts-(\d+)$/),p=document.querySelector(`.pane[data-pane="${k}"] .ifoot .fb`);if(!m||!p)return;
+function iCount(k){{const m=location.hash.match(/^#ielts-(\d+)$/),a=m&&(ieltsS(+m[1])[k]||{}).a||{};document.querySelectorAll(`[data-ik="${k}"] .qnav button`).forEach(x=>x.classList.toggle('on',!!a[x.dataset.qgo]))}
+ const m=location.hash.match(/^#ielts-(\d+)$/),p=document.querySelector(`${k[0]==='r'?`[data-ik="${k}"]`:`.pane[data-pane="${k}"]`} .ifoot .fb`);if(!m||!p)return;
  const s=ieltsS(+m[1])[k]||{};p.textContent=`${Object.values(s.a||{}).filter(v=>v!=='').length}/${iQs(iTest(+m[1],k)).length} javob berildi`}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.ig')){e.preventDefault();const all=[...document.querySelectorAll('.pane:not([hidden]) input.ig')],i=all.indexOf(e.target);if(all[i+1])all[i+1].focus();return}
  if(e.key==='Enter'&&e.target.matches('.it input')){e.preventDefault();const s=e.target.closest('section');if(s)grade(s.dataset.ex)}});
