@@ -174,7 +174,7 @@ mark.hl{background:#ffd9a8;color:#1d1200;border-radius:4px;padding:1px 2px;curso
 .passage p{margin:0 0 12px}
 @media(max-width:860px){.rsplit{grid-template-columns:1fr}.passage{position:static;max-height:none}}
 /* reading tools: text size, keyword table, number bar with Submit */
-.itest.rd{--rfs:0px}@media(min-width:861px){.rd .passage{max-height:calc(100vh - 185px)}}.rd .passage{font-size:calc(16px + var(--rfs))}.rd .iqb>p,.rd .io{font-size:calc(16px + var(--rfs))}
+@media(min-width:861px){.rd .passage{max-height:calc(100vh - 185px)}}.rd .passage,.rd .iqb>p,.rd .io{font-size:16px}
 .pnote{text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;margin-bottom:16px}.pnote b{display:block;text-transform:uppercase;letter-spacing:.03em}.pnote small{color:var(--mute);font-style:italic}
 .kw{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:18px 0 0}
 .kw>summary{cursor:pointer;font-weight:800;padding:14px 18px;list-style:none;display:flex;gap:12px;align-items:center}.kw>summary::-webkit-details-marker{display:none}
@@ -189,6 +189,15 @@ mark.hl{background:#ffd9a8;color:#1d1200;border-radius:4px;padding:1px 2px;curso
 .qbar .btn{flex:none}.iq.flash{box-shadow:0 0 0 3px #ff8a00}
 #hlFab{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:55;background:#ffe08a;color:#3a2a00;border:1px solid #f1c232;border-radius:999px;padding:12px 22px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 @media(max-width:600px){.rd .ihead{flex-direction:column}.rd .hlbar{gap:6px}.rd .hlbar .btn{padding:8px 13px;min-height:42px;font-size:15px}.kwr{grid-template-columns:1fr 1fr}.kwr>:nth-child(3){grid-column:1/-1;color:var(--mute)}.kwr.h>:nth-child(3){display:none}.qbar{padding:8px 10px;gap:8px}.qnav{gap:4px}.qnav button{width:30px;height:32px}.qbar .btn{padding-left:14px;padding-right:14px}}
+/* reading in full screen: passage and questions scroll separately, Submit bar stays at the bottom */
+body.rfull{overflow:hidden}
+body.rfull .itest.rd{position:fixed;inset:0;z-index:40;margin:0;border-radius:0;border:0;padding:14px 22px;display:flex;flex-direction:column;background:var(--bg);height:100dvh;max-width:none;overflow:hidden}
+body.rfull .rd .ihead{margin-bottom:10px;align-items:center}body.rfull .rd .pnote{padding:6px 14px;margin-bottom:10px}
+body.rfull .rd .rsplit{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+body.rfull .rd .passage{position:static;max-height:none;min-height:0}body.rfull .rd .iqs{overflow:auto;min-height:0;padding-right:8px}
+body.rfull .rd .kwl{display:none}body.rfull .rd .kw{flex:none;max-height:45vh;overflow:auto;margin-top:10px}
+body.rfull .rd .qbar{position:static;flex:none;margin-top:10px}
+@media(max-width:860px){body.rfull .rd .ihead{align-items:flex-start}body.rfull .itest.rd{display:block;overflow:auto;padding:12px 14px 0}body.rfull .rd .iqs,body.rfull .rd .passage{overflow:visible}body.rfull .rd .kw{max-height:none}body.rfull .rd .qbar{position:sticky;bottom:8px}}
 .wtask{background:var(--card2);border-radius:16px;padding:16px 18px;margin-bottom:14px;line-height:1.6}.wtask img{display:block;max-width:100%;margin-top:12px;border-radius:10px}
 #wText{width:100%;min-height:320px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:14px;font:inherit;line-height:1.6;resize:vertical}
 .wcount{font-weight:700;color:var(--mute)}
@@ -1413,6 +1422,15 @@ function wexPlay(i){if(!wexPl){toast('Video yuklanmoqda, bir soniyadan keyin yan
  wexPl.setPlaybackRate(WRATES[i]);wexPl.seekTo(0,true);wexPl.playVideo();setTimeout(()=>{try{wexPl.setPlaybackRate(WRATES[i])}catch(e){}},800)}
 function aplyHTML(src,label){
  return `<div class="aply"><button class="apb" aria-label="Ijro etish">${PLAY}</button><div class="apm"><b>${esc(label||'Audio')}</b><input class="aps" type="range" min="0" max="1000" value="0" step="1" aria-label="Audio joyi"></div><span class="apt">0:00</span><audio preload="metadata" src="${esc(src)}"></audio></div>`}
+/* Full-screen reading. The page itself covers the window, so it also works on iPhones, where the browser has no full-screen mode. */
+let RFULL=false,RKEEP=false;
+const fullTxt=()=>RFULL?'✕ Chiqish':'⛶ To‘liq ekran';
+function rFull(on){if(on===RFULL)return;RFULL=on;document.body.classList.toggle('rfull',on);document.querySelectorAll('[data-rfull]').forEach(x=>x.textContent=fullTxt());
+ try{const el=document.documentElement;if(on&&el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+ if(!on)document.querySelector('.itest.rd')?.scrollIntoView({block:'start'})}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&RFULL&&!RKEEP)rFull(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&RFULL)rFull(false)});
+window.addEventListener('hashchange',()=>rFull(false));
 /* Reading tools */
 const PHL={}; /* passage with the student's highlights, kept when the test is redrawn */
 const isDark=()=>{const r=document.documentElement.dataset.theme;return r?r==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
@@ -1441,9 +1459,9 @@ function iTestHTML(n,k){
  const result=checked?`<div class="ires"><b>${right}/${qs.length}</b> to‘g‘ri${s.first!=null?` · birinchi urinish: ${s.first}/${qs.length} (+${s.first*CONFIG.pointsPerAnswer} ball)`:''}</div>`:'';
  const foot=k==='r'?`<div class="ifoot"><span class="fb">${checked?'':`${Object.values(s.a||{}).filter(v=>v!=='').length}/${qs.length} javob berildi`}</span></div>`:`<div class="ifoot">${checked?`<button class="btn" data-iretry="${k}">Qayta ishlash</button>`:`<button class="btn dark" data-icheck="${k}">Tekshirish</button>`}<span class="fb">${checked?'':`${Object.values(s.a||{}).filter(v=>v!=='').length}/${qs.length} javob berildi`}</span></div>`;
  const qbox=`<div class="iqs">${result}${body}${checked&&t.key?akeyHTML(qs,s):''}${foot}</div>`;
- const hl=k!=='w'?`<button class="btn hlb" data-hl aria-pressed="${HL}" title="Matnni sichqoncha bilan belgilang">🖍 Belgilash</button><button class="btn" data-hlclear>Tozalash</button>`+(k==='r'?`<button class="btn" data-rfs="-1" aria-label="Matnni kichraytirish">A-</button><button class="btn" data-rfs="1" aria-label="Matnni kattalashtirish">A+</button><button class="btn" data-night>${nightTxt()}</button>`:''):'';
+ const hl=k!=='w'?`<button class="btn hlb" data-hl aria-pressed="${HL}" title="Matnni sichqoncha bilan belgilang">🖍 Belgilash</button><button class="btn" data-hlclear>Tozalash</button>`+(k==='r'?`<button class="btn dark" data-rfull>${fullTxt()}</button><button class="btn" data-night>${nightTxt()}</button>`:''):'';
  const head=`<div class="ihead"><div><div class="kind">${iTitle[k]}</div><h2>${esc(t.title||'')}</h2></div><div class="hlbar">${hl}${pdf}</div></div>`;
- if(k==='r')return `<section class="box itest rd" style="--rfs:${(S.rfs||0)*2}px">${head}${t.part?`<div class="pnote"><b>${esc(t.part)}</b><small>${esc(t.note||'')}</small></div>`:''}<div class="rsplit"><article class="passage">${PHL[n]||String(t.passage||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</article>${qbox}</div>${kwHTML(t,qs,checked)}${qbarHTML(k,qs,s,checked)}</section>`;
+ if(k==='r')return `<section class="box itest rd">${head}${t.part?`<div class="pnote"><b>${esc(t.part)}</b><small>${esc(t.note||'')}</small></div>`:''}<div class="rsplit"><article class="passage">${PHL[n]||String(t.passage||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</article>${qbox}</div>${kwHTML(t,qs,checked)}${qbarHTML(k,qs,s,checked)}</section>`;
  return `<section class="box itest">${head}${media}${qbox}</section>`;
 }
 function iWriteHTML(n,t,s){
@@ -1470,7 +1488,7 @@ function iCheck(n,k){
  const t=iTest(n,k), s=ieltsS(n)[k]||(ieltsS(n)[k]={a:{}}), qs=iQs(t);
  const right=qs.filter(x=>iRight(x,(s.a||{})[x.n])).length;
  keepHL();s.checked=true;s.done=true;const first=s.first==null;if(first)s.first=right;save();
- const y=window.scrollY;render();window.scrollTo(0,y);
+ const y=window.scrollY;render();window.scrollTo(0,y);if(RFULL)document.querySelector('.rd .ires')?.scrollIntoView({block:'start'});
  toast(first?`${iTitle[k]}: <b>${right}/${qs.length}</b> to‘g‘ri · +${right*CONFIG.pointsPerAnswer} ball`:`${iTitle[k]}: <b>${right}/${qs.length}</b> to‘g‘ri (mashq uchun)`);
 }
 /* Which lesson's video is on screen: a grammar day (#day-n) or an IELTS day (#ielts-n). */
@@ -1684,7 +1702,7 @@ const aplyOf=a=>a.closest('.aply');
 document.addEventListener('input',e=>{if(!e.target.classList.contains('aps'))return;const p=aplyOf(e.target),a=p.querySelector('audio');if(a.duration){a.currentTime=e.target.value/1000*a.duration}},true);
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.rfs){S.rfs=Math.max(-1,Math.min(5,(S.rfs||0)+ +b.dataset.rfs));Store.save(S);document.querySelectorAll('.itest.rd').forEach(x=>x.style.setProperty('--rfs',S.rfs*2+'px'));return}
+ if(b.dataset.rfull!=null){rFull(!RFULL);return}
  if(b.dataset.qgo){const q=b.closest('.itest').querySelector(`.iqs [data-q="${b.dataset.qgo}"]`);if(q){q.scrollIntoView({block:'center',behavior:'smooth'});q.classList.add('flash');setTimeout(()=>q.classList.remove('flash'),1400)}return}
  if(b.id==='themeBtn'||b.dataset.night!=null){const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;S.theme=dark?'light':'dark';save();shell();return}
  if(b.id==='meBtn'){nameModal(false);return}
@@ -1704,7 +1722,7 @@ document.addEventListener('click',e=>{
  if(b.classList.contains('io')){const k=b.closest('.pane').dataset.pane,s=ieltsS(inn)[k]||(ieltsS(inn)[k]={a:{}});s.a=s.a||{};s.a[b.dataset.q]=b.dataset.v;
    b.parentElement.querySelectorAll('.io').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));save();iCount(k);return}
  if(b.dataset.icheck){const k=b.dataset.icheck,t=iTest(inn,k),s=ieltsS(inn)[k]||{},left=iQs(t).length-Object.values(s.a||{}).filter(v=>v!=='').length;
-   if(left&&!confirm(`${left} ta savolga javob berilmagan. Baribir tekshiraymi?`))return;iCheck(inn,k);return}
+   if(left){RKEEP=true;const go=confirm(`${left} ta savolga javob berilmagan. Baribir tekshiraymi?`);setTimeout(()=>{RKEEP=false},800);if(!go)return}iCheck(inn,k);return}
  if(b.dataset.iretry){const k=b.dataset.iretry,s=ieltsS(inn)[k];keepHL();s.a={};s.checked=false;save();const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(b.dataset.iwrite){const t=iTest(inn,'w'),s=ieltsS(inn).w||(ieltsS(inn).w={}),min=t.minWords||150;s.text=$('#wText').value;
    if(wc(s.text)<min){save();toast(`Kamida <b>${min}</b> so‘z yozing (hozir ${wc(s.text)})`);return}
